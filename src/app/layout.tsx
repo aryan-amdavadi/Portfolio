@@ -5,12 +5,23 @@ import { Shell } from '@/components/layout/Shell';
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://aryanamdavadi.com'),
   title: {
-    default: 'Aryan Amdavadi | Software Engineer',
+    default: 'Aryan Amdavadi — Software & Systems Engineer',
     template: '%s | Aryan Amdavadi'
   },
   description: 'I build software around real-world problems. Full-stack engineer moving toward AI engineering.',
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
+    ],
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
   openGraph: {
-    title: 'Aryan Amdavadi | Software Engineer',
+    title: 'Aryan Amdavadi — Software & Systems Engineer',
     description: 'I build software around real-world problems. Full-stack engineer moving toward AI engineering.',
     url: '/',
     siteName: 'Aryan Amdavadi Portfolio',
@@ -19,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aryan Amdavadi | Software Engineer',
+    title: 'Aryan Amdavadi — Software & Systems Engineer',
     description: 'Full-stack engineer moving toward AI engineering.',
   },
   robots: {

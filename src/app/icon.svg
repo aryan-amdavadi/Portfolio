@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="teal-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#00A896" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dark Architectural Squircle Frame -->
+  <rect width="512" height="512" rx="120" fill="url(#bg-grad)" stroke="#1E293B" stroke-width="8" />
+
+  <!-- Subtle Coordinate Crosshairs -->
+  <line x1="256" y1="56" x2="256" y2="456" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 6" stroke-opacity="0.35" />
+  <line x1="56" y1="256" x2="456" y2="256" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 6" stroke-opacity="0.35" />
+
+  <!-- Architectural "AA" Monogram Peak (Vibrant Teal) -->
+  <path
+    d="M 256 84 L 396 386 L 334 386 L 256 214 L 178 386 L 116 386 Z"
+    fill="url(#teal-grad)"
+  />
+
+  <!-- Inner Triangular Negative Core (Pure White) -->
+  <path
+    d="M 256 182 L 314 310 L 198 310 Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Precision Horizontal System Crossbar -->
+  <line x1="152" y1="334" x2="360" y2="334" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" />
+
+  <!-- Glowing System Node Apex Pip -->
+  <circle cx="256" cy="84" r="14" fill="#2DD4BF" />
+  <circle cx="256" cy="84" r="7" fill="#FFFFFF" />
+</svg>
