@@ -80,97 +80,282 @@ const SplitSphereVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
         aria-label="SplitSphere directed debt graph and greedy cash flow reduction diagram"
       >
         <defs>
-          <marker id="arrow-raw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 9 5 L 0 9 z" fill="rgba(255, 255, 255, 0.25)" />
+          {/* Muted directional arrow for raw cyclic transactions */}
+          <marker
+            id="arrow-raw"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto"
+          >
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="currentColor" fillOpacity="0.55" />
           </marker>
-          <marker id="arrow-settle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 9 5 L 0 9 z" fill={accentColor} />
+
+          {/* High-contrast directional arrow for active settlements */}
+          <marker
+            id="arrow-settle"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="6.5"
+            markerHeight="6.5"
+            orient="auto"
+          >
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={accentColor} />
           </marker>
-          <pattern id="grid-splitsphere" width="30" height="30" patternUnits="userSpaceOnUse">
-            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" strokeWidth="0.5" strokeOpacity="0.07" />
+
+          {/* Precision Blueprint Grid */}
+          <pattern id="grid-splitsphere" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeWidth="0.5" strokeOpacity="0.06" />
           </pattern>
         </defs>
 
-        {/* Blueprint Grid & Alignment Lines */}
+        {/* Blueprint Grid Canvas */}
         <rect width="100%" height="100%" fill="url(#grid-splitsphere)" />
-        <line x1="40" y1="180" x2="720" y2="180" stroke="currentColor" strokeWidth="0.5" strokeDasharray="3 3" strokeOpacity="0.15" />
-        <line x1="380" y1="30" x2="380" y2="330" stroke="currentColor" strokeWidth="0.5" strokeDasharray="3 3" strokeOpacity="0.15" />
 
-        {/* Raw Cyclic Transactions (Dashed, muted arcs) */}
-        <path d="M 130 90 Q 220 40 310 90" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" strokeOpacity="0.3" markerEnd="url(#arrow-raw)" />
-        <text x="220" y="55" fill="currentColor" fillOpacity="0.5" fontSize="10" fontFamily="var(--font-mono)" textAnchor="middle">$45.00</text>
+        {/* ------------------------------------------------------------------
+           STAGE 01: RAW DIRECTED DEBT GRAPH (LEFT PANEL)
+           Shows cyclic debt transfers among 4 participants
+           ------------------------------------------------------------------ */}
+        <g>
+          {/* Panel Container */}
+          <rect x="28" y="24" width="318" height="280" rx="4" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1" />
 
-        <path d="M 310 110 Q 360 200 310 270" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" strokeOpacity="0.3" markerEnd="url(#arrow-raw)" />
-        <text x="345" y="190" fill="currentColor" fillOpacity="0.5" fontSize="10" fontFamily="var(--font-mono)" textAnchor="middle">$60.00</text>
+          {/* Header Tab */}
+          <rect x="28" y="24" width="210" height="22" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
+          <text x="40" y="39" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">01 // RAW EXPENSE GRAPH (CYCLIC)</text>
+          <text x="334" y="39" fill="currentColor" fillOpacity="0.45" fontSize="8" fontFamily="var(--font-mono)" textAnchor="end">5 CYCLIC TRANSFERS</text>
 
-        <path d="M 310 280 Q 200 320 130 270" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" strokeOpacity="0.3" markerEnd="url(#arrow-raw)" />
-        <text x="210" y="315" fill="currentColor" fillOpacity="0.5" fontSize="10" fontFamily="var(--font-mono)" textAnchor="middle">$35.00</text>
+          {/* RAW TRANSACTIONS: Dotted & Dashed Vectors with Precise Tangent Arrows */}
 
-        <path d="M 110 260 Q 70 180 110 110" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" strokeOpacity="0.3" markerEnd="url(#arrow-raw)" />
-        <text x="75" y="185" fill="currentColor" fillOpacity="0.5" fontSize="10" fontFamily="var(--font-mono)" textAnchor="middle">$70.00</text>
+          {/* Transfer 1: Alice → Bob ($45.00) */}
+          <path
+            d="M 129 108 Q 187 86 244 106"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeDasharray="4 3"
+            strokeOpacity="0.5"
+            markerEnd="url(#arrow-raw)"
+          />
+          <rect x="170" y="75" width="35" height="15" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
+          <text x="187.5" y="86" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$45.00</text>
 
-        {/* Greedy Settlement Vectors (Active, Highlighted) */}
-        {/* Debtor A to Creditor B via minCashFlow */}
-        <path d="M 150 90 C 260 80, 500 80, 600 100" fill="none" stroke={accentColor} strokeWidth="2.5" markerEnd="url(#arrow-settle)" />
-        <rect x="330" y="70" width="100" height="20" rx="3" fill="var(--bg-surface-elevated)" stroke={accentColor} strokeWidth="1" />
-        <text x="380" y="84" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">SETTLE // $85.00</text>
+          {/* Transfer 2: Bob → Dana ($60.00) */}
+          <path
+            d="M 276 139 Q 296 177 278 212"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeDasharray="4 3"
+            strokeOpacity="0.5"
+            markerEnd="url(#arrow-raw)"
+          />
+          <rect x="286" y="169" width="35" height="15" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
+          <text x="303.5" y="180" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$60.00</text>
 
-        {/* Debtor C to Creditor D */}
-        <path d="M 150 270 C 260 280, 500 280, 600 260" fill="none" stroke={accentColor} strokeWidth="2" strokeDasharray="6 2" markerEnd="url(#arrow-settle)" />
-        <rect x="330" y="270" width="100" height="20" rx="3" fill="var(--bg-surface-elevated)" stroke={accentColor} strokeWidth="1" />
-        <text x="380" y="284" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">SETTLE // $40.00</text>
+          {/* Transfer 3: Dana → Charlie ($35.00) */}
+          <path
+            d="M 246 244 Q 187 264 131 246"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeDasharray="4 3"
+            strokeOpacity="0.5"
+            markerEnd="url(#arrow-raw)"
+          />
+          <rect x="170" y="259" width="35" height="15" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
+          <text x="187.5" y="270" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$35.00</text>
 
-        {/* PARTICIPANT NODES */}
-        {/* Node A: Max Debtor */}
-        <g transform="translate(120, 90)">
-          <circle r="28" fill="var(--bg-surface)" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.4" />
-          <circle r="3" fill="#FB7185" />
-          <text y="-8" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER A</text>
-          <text y="8" fill="#FB7185" fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle">NET -$85.00</text>
-          <text y="20" fill="currentColor" fillOpacity="0.4" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">MAX DEBTOR</text>
+          {/* Transfer 4: Charlie → Alice ($70.00) */}
+          <path
+            d="M 99 213 Q 79 177 97 141"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeDasharray="4 3"
+            strokeOpacity="0.5"
+            markerEnd="url(#arrow-raw)"
+          />
+          <rect x="53" y="169" width="35" height="15" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
+          <text x="70.5" y="180" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$70.00</text>
+
+          {/* Transfer 5: Alice → Dana ($40.00 Cross-Transfer) */}
+          <line
+            x1="124"
+            y1="130"
+            x2="249"
+            y2="221"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeDasharray="4 3"
+            strokeOpacity="0.5"
+            markerEnd="url(#arrow-raw)"
+          />
+          <rect x="170" y="169" width="35" height="15" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
+          <text x="187.5" y="180" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$40.00</text>
+
+          {/* Participant Nodes (Stage 1) */}
+          {/* Peer A */}
+          <g transform="translate(105, 115)">
+            <circle r="24" fill="var(--bg-base)" stroke="var(--border-strong)" strokeWidth="1.4" />
+            <circle r="2.5" fill="#FB7185" />
+            <text y="-6" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER A</text>
+            <text y="7" fill="#FB7185" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">NET -$85</text>
+            <text y="17" fill="currentColor" fillOpacity="0.45" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">MAX DEBTOR</text>
+          </g>
+
+          {/* Peer B */}
+          <g transform="translate(270, 115)">
+            <circle r="24" fill="var(--bg-base)" stroke="var(--border-strong)" strokeWidth="1.4" />
+            <circle r="2.5" fill={accentColor} />
+            <text y="-6" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER B</text>
+            <text y="7" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">NET +$110</text>
+            <text y="17" fill="currentColor" fillOpacity="0.45" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">MAX CREDITOR</text>
+          </g>
+
+          {/* Peer C */}
+          <g transform="translate(105, 237)">
+            <circle r="24" fill="var(--bg-base)" stroke="var(--border-strong)" strokeWidth="1.4" />
+            <circle r="2.5" fill="#FB7185" />
+            <text y="-6" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER C</text>
+            <text y="7" fill="#FB7185" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">NET -$40</text>
+            <text y="17" fill="currentColor" fillOpacity="0.45" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">DEBTOR</text>
+          </g>
+
+          {/* Peer D */}
+          <g transform="translate(270, 237)">
+            <circle r="24" fill="var(--bg-base)" stroke="var(--border-strong)" strokeWidth="1.4" />
+            <circle r="2.5" fill={accentColor} />
+            <text y="-6" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER D</text>
+            <text y="7" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">NET +$15</text>
+            <text y="17" fill="currentColor" fillOpacity="0.45" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">CREDITOR</text>
+          </g>
         </g>
 
-        {/* Node C: Secondary Debtor */}
-        <g transform="translate(120, 270)">
-          <circle r="28" fill="var(--bg-surface)" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.4" />
-          <circle r="3" fill="#FB7185" />
-          <text y="-8" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER C</text>
-          <text y="8" fill="#FB7185" fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle">NET -$40.00</text>
-          <text y="20" fill="currentColor" fillOpacity="0.4" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">DEBTOR</text>
+        {/* ------------------------------------------------------------------
+           CENTER CONDUIT: minCashFlow() GREEDY SOLVER ENGINE
+           ------------------------------------------------------------------ */}
+        <g>
+          {/* Data Flow Conduit Lines */}
+          <line x1="346" y1="164" x2="357" y2="164" stroke={accentColor} strokeWidth="1.8" strokeDasharray="3 2" markerEnd="url(#arrow-settle)" />
+          <line x1="403" y1="164" x2="414" y2="164" stroke={accentColor} strokeWidth="1.8" markerEnd="url(#arrow-settle)" />
+
+          {/* Solver Block */}
+          <g transform="translate(380, 164)">
+            <rect x="-24" y="-52" width="48" height="104" rx="4" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.4" />
+            <circle cx="0" cy="-34" r="5" fill="none" stroke={accentColor} strokeWidth="1.5" />
+            <circle cx="0" cy="-34" r="2" fill={accentColor} />
+            <text y="-14" fill="var(--text-primary)" fontSize="7.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">minCashFlow</text>
+            <text y="-2" fill={accentColor} fontSize="7" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">SOLVER</text>
+            <line x1="-16" y1="8" x2="16" y2="8" stroke="var(--border-subtle)" strokeWidth="1" />
+            <text y="20" fill="currentColor" fillOpacity="0.5" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">O(V+E)</text>
+            <text y="30" fill="currentColor" fillOpacity="0.5" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">GREEDY</text>
+            <text y="40" fill={accentColor} fontSize="6.5" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">REDUCE</text>
+          </g>
         </g>
 
-        {/* Node B: Max Creditor */}
-        <g transform="translate(630, 100)">
-          <circle r="32" fill="var(--bg-surface)" stroke={accentColor} strokeWidth="2" />
-          <circle r="3" fill={accentColor} />
-          <text y="-9" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER B</text>
-          <text y="8" fill={accentColor} fontSize="10" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">NET +$110.00</text>
-          <text y="22" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">MAX CREDITOR</text>
-        </g>
+        {/* ------------------------------------------------------------------
+           STAGE 02: RESOLVED SETTLEMENT PLAN (RIGHT PANEL)
+           Shows minimal acyclic settlements (N - 1 = 3 transactions)
+           ------------------------------------------------------------------ */}
+        <g>
+          {/* Panel Container */}
+          <rect x="414" y="24" width="318" height="280" rx="4" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1" />
 
-        {/* Node D: Creditor */}
-        <g transform="translate(630, 260)">
-          <circle r="28" fill="var(--bg-surface)" stroke={accentColor} strokeWidth="1.5" />
-          <circle r="3" fill={accentColor} />
-          <text y="-8" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER D</text>
-          <text y="8" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle">NET +$15.00</text>
-          <text y="20" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">CREDITOR</text>
-        </g>
+          {/* Header Tab */}
+          <rect x="414" y="24" width="236" height="22" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
+          <text x="426" y="39" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">02 // RESOLVED SETTLEMENTS (ACYCLIC)</text>
+          <text x="720" y="39" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" textAnchor="end">3 TRANSFERS (N - 1)</text>
 
-        {/* Central Engine Badge */}
-        <g transform="translate(380, 180)">
-          <rect x="-85" y="-22" width="170" height="44" rx="4" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.5" />
-          <text y="-5" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">minCashFlow() SOLVER</text>
-          <text y="12" fill={accentColor} fontSize="8.5" fontFamily="var(--font-mono)" textAnchor="middle">ACYCLIC PLAN // O(N) GREEDY</text>
+          {/* OPTIMIZED SETTLEMENT VECTORS: Solid & High-Contrast Direct Chords */}
+
+          {/* Settle 1: Alice → Bob ($85.00) */}
+          <line
+            x1="513"
+            y1="115"
+            x2="628"
+            y2="115"
+            stroke={accentColor}
+            strokeWidth="2.5"
+            markerEnd="url(#arrow-settle)"
+          />
+          <rect x="536" y="105" width="70" height="20" rx="3" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.2" />
+          <text x="571" y="119" fill="var(--text-primary)" fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">SETTLE $85</text>
+
+          {/* Settle 2: Charlie → Bob ($25.00 Diagonal) */}
+          <line
+            x1="508"
+            y1="222"
+            x2="633"
+            y2="130"
+            stroke={accentColor}
+            strokeWidth="2.2"
+            markerEnd="url(#arrow-settle)"
+          />
+          <rect x="536" y="167" width="70" height="20" rx="3" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.2" />
+          <text x="571" y="181" fill="var(--text-primary)" fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">SETTLE $25</text>
+
+          {/* Settle 3: Charlie → Dana ($15.00) */}
+          <line
+            x1="513"
+            y1="237"
+            x2="628"
+            y2="237"
+            stroke={accentColor}
+            strokeWidth="2.2"
+            markerEnd="url(#arrow-settle)"
+          />
+          <rect x="536" y="227" width="70" height="20" rx="3" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.2" />
+          <text x="571" y="241" fill="var(--text-primary)" fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">SETTLE $15</text>
+
+          {/* Participant Nodes (Stage 2) */}
+          {/* Peer A */}
+          <g transform="translate(489, 115)">
+            <circle r="24" fill="var(--bg-base)" stroke="var(--border-strong)" strokeWidth="1.4" />
+            <circle r="2.5" fill="#FB7185" />
+            <text y="-6" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER A</text>
+            <text y="7" fill="#FB7185" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">NET -$85</text>
+            <text y="17" fill="currentColor" fillOpacity="0.45" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">DEBTOR</text>
+          </g>
+
+          {/* Peer B */}
+          <g transform="translate(654, 115)">
+            <circle r="25" fill="var(--bg-base)" stroke={accentColor} strokeWidth="2" />
+            <circle r="3" fill={accentColor} />
+            <text y="-7" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER B</text>
+            <text y="7" fill={accentColor} fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">NET +$110</text>
+            <text y="18" fill="currentColor" fillOpacity="0.45" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">MAX CREDITOR</text>
+          </g>
+
+          {/* Peer C */}
+          <g transform="translate(489, 237)">
+            <circle r="24" fill="var(--bg-base)" stroke="var(--border-strong)" strokeWidth="1.4" />
+            <circle r="2.5" fill="#FB7185" />
+            <text y="-6" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER C</text>
+            <text y="7" fill="#FB7185" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">NET -$40</text>
+            <text y="17" fill="currentColor" fillOpacity="0.45" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">DEBTOR</text>
+          </g>
+
+          {/* Peer D */}
+          <g transform="translate(654, 237)">
+            <circle r="24" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.5" />
+            <circle r="2.5" fill={accentColor} />
+            <text y="-6" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PEER D</text>
+            <text y="7" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">NET +$15</text>
+            <text y="17" fill="currentColor" fillOpacity="0.45" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">CREDITOR</text>
+          </g>
         </g>
 
         {/* Telemetry Legend */}
-        <g transform="translate(50, 335)">
+        <g transform="translate(36, 335)">
           <circle cx="0" cy="0" r="3" fill="#FB7185" />
-          <text x="8" y="3" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">RAW GRAPH: 6 CYCLIC TRANSFERS</text>
-          <circle cx="230" cy="0" r="3" fill={accentColor} />
-          <text x="238" y="3" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">OPTIMIZED: ≤ 3 SETTLEMENTS (N - 1)</text>
-          <text x="520" y="3" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">BALANCE CONSERVATION: ΣΔ = $0.00</text>
+          <text x="8" y="3" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">RAW GRAPH: 5 CYCLIC TRANSFERS</text>
+          <circle cx="240" cy="0" r="3" fill={accentColor} />
+          <text x="248" y="3" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">OPTIMIZED: 3 DIRECT SETTLEMENTS (N - 1)</text>
+          <text x="540" y="3" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">BALANCE CONSERVATION: ΣΔ = $0.00</text>
         </g>
       </svg>
     </div>
@@ -490,87 +675,122 @@ const PulseSyncVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
         aria-label="PulseSync dual-core FreeRTOS task pinning and telemetry oscilloscope trace"
       >
         <defs>
-          <marker id="arrow-rtos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 9 5 L 0 9 z" fill={accentColor} />
+          <marker id="arrow-rtos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={accentColor} />
           </marker>
         </defs>
 
         {/* LANE A: ESP32 CORE 0 (ADC INTERRUPT SAMPLING) */}
-        <g transform="translate(40, 40)">
-          <rect width="680" height="100" rx="3" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1" />
-          <rect x="0" y="0" width="130" height="24" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
-          <text x="12" y="16" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">CORE 0 // SENSOR PINNED</text>
-          <text x="665" y="18" fill="currentColor" fillOpacity="0.4" fontSize="8.5" fontFamily="var(--font-mono)" textAnchor="end">PRIORITY: HIGH (RTOS)</text>
+        <g>
+          {/* Lane Container */}
+          <rect x="30" y="24" width="700" height="114" rx="4" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1" />
+          
+          {/* Header Tab */}
+          <rect x="30" y="24" width="180" height="22" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
+          <text x="42" y="39" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">CORE 0 // SENSOR ACQUISITION</text>
+          <text x="715" y="39" fill="currentColor" fillOpacity="0.45" fontSize="8" fontFamily="var(--font-mono)" textAnchor="end">PRIORITY: HIGH (250 Hz RTOS ISR)</text>
 
-          {/* Core 0 Processing Steps */}
-          <g transform="translate(20, 36)">
-            {/* Input Sensor */}
-            <rect x="0" y="0" width="130" height="48" rx="2" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" />
-            <text x="10" y="20" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="600">MAX30102 / AD8232</text>
-            <text x="10" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Analog ECG + I2C PPG</text>
+          {/* Processing Card 1: Sensors */}
+          <g transform="translate(46, 54)">
+            <rect width="142" height="68" rx="3" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="1" />
+            <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">MAX30102 &amp; AD8232</text>
+            <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Analog ECG + I2C PPG</text>
+            <text x="12" y="52" fill={accentColor} fontSize="7.5" fontFamily="var(--font-mono)">RAW VOLTAGE INGRESS</text>
+          </g>
 
-            <line x1="130" y1="24" x2="165" y2="24" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
+          <line x1="188" y1="88" x2="214" y2="88" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
 
-            {/* ADC Interrupt */}
-            <rect x="170" y="0" width="140" height="48" rx="2" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" />
-            <text x="10" y="20" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="600">ADC SAMPLER</text>
-            <text x="10" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">250 Hz Continuous ISR</text>
+          {/* Processing Card 2: ADC Interrupt */}
+          <g transform="translate(216, 54)">
+            <rect width="142" height="68" rx="3" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="1" />
+            <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">ADC ISR SAMPLER</text>
+            <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">250 Hz Continuous ISR</text>
+            <text x="12" y="52" fill={accentColor} fontSize="7.5" fontFamily="var(--font-mono)">Δt = 4.0ms DETERMINISTIC</text>
+          </g>
 
-            <line x1="310" y1="24" x2="345" y2="24" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
+          <line x1="358" y1="88" x2="384" y2="88" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
 
-            {/* Ring Buffer */}
-            <rect x="350" y="0" width="140" height="48" rx="2" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" />
-            <text x="10" y="20" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="600">RING BUFFER</text>
-            <text x="10" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Moving-Avg Digital Filter</text>
+          {/* Processing Card 3: Filter & Ring Buffer */}
+          <g transform="translate(386, 54)">
+            <rect width="142" height="68" rx="3" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="1" />
+            <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">RING BUFFER &amp; FIR</text>
+            <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Moving-Avg Digital Filter</text>
+            <text x="12" y="52" fill="currentColor" fillOpacity="0.4" fontSize="7.5" fontFamily="var(--font-mono)">LOCKLESS CIRCULAR BUFFER</text>
+          </g>
 
-            <line x1="490" y1="24" x2="525" y2="24" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
+          <line x1="528" y1="88" x2="554" y2="88" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
 
-            {/* FreeRTOS Queue Out */}
-            <rect x="530" y="0" width="120" height="48" rx="2" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.2" />
-            <text x="10" y="20" fill={accentColor} fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700">xQueueSend()</text>
-            <text x="10" y="36" fill="var(--text-muted)" fontSize="8" fontFamily="var(--font-mono)">Thread-safe push</text>
+          {/* Processing Card 4: FreeRTOS Queue Push */}
+          <g transform="translate(556, 54)">
+            <rect width="142" height="68" rx="3" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.2" />
+            <text x="12" y="20" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">xQueueSend()</text>
+            <text x="12" y="36" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)">FreeRTOS FIFO Push</text>
+            <text x="12" y="52" fill="currentColor" fillOpacity="0.5" fontSize="7.5" fontFamily="var(--font-mono)">THREAD-SAFE IPC BRIDGE</text>
           </g>
         </g>
 
-        {/* INTER-CORE BRIDGE VECTOR */}
-        <line x1="630" y1="140" x2="630" y2="175" stroke={accentColor} strokeWidth="2" strokeDasharray="4 2" markerEnd="url(#arrow-rtos)" />
+        {/* INTER-CORE IPC BRIDGE CONNECTOR */}
+        <line x1="627" y1="138" x2="627" y2="188" stroke={accentColor} strokeWidth="2" strokeDasharray="4 2" markerEnd="url(#arrow-rtos)" />
+        <rect x="557" y="152" width="140" height="22" rx="3" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1" />
+        <text x="627" y="167" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">FREERTOS IPC QUEUE</text>
 
         {/* LANE B: ESP32 CORE 1 (TELEMETRY & DISPLAY) */}
-        <g transform="translate(40, 180)">
-          <rect width="680" height="110" rx="3" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1" />
-          <rect x="0" y="0" width="140" height="24" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
-          <text x="12" y="16" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">CORE 1 // DISPLAY & COMM</text>
-          <text x="665" y="18" fill="currentColor" fillOpacity="0.4" fontSize="8.5" fontFamily="var(--font-mono)" textAnchor="end">ISOLATED FROM ADC JITTER</text>
+        <g>
+          {/* Lane Container */}
+          <rect x="30" y="194" width="700" height="120" rx="4" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1" />
+          
+          {/* Header Tab */}
+          <rect x="30" y="194" width="200" height="22" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
+          <text x="42" y="209" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">CORE 1 // DISPLAY &amp; TELEMETRY</text>
+          <text x="715" y="209" fill="currentColor" fillOpacity="0.45" fontSize="8" fontFamily="var(--font-mono)" textAnchor="end">ISOLATED FROM ADC JITTER</text>
 
-          {/* Oscilloscope ECG Cardiac Spline Trace */}
-          <g transform="translate(20, 36)">
-            {/* Background Scope Grid */}
-            <rect width="400" height="58" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
-            <line x1="0" y1="29" x2="400" y2="29" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 2" strokeOpacity="0.15" />
-
-            {/* Cardiac ECG Spline (P-Q-R-S-T wave) */}
+          {/* Module 1: Oscilloscope ECG Cardiac Spline Trace */}
+          <g transform="translate(46, 226)">
+            <rect width="325" height="76" rx="3" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="1" />
+            <text x="10" y="15" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" fontWeight="700">SSD1306 OLED BUFFER // ECG TRACE</text>
+            <text x="315" y="15" fill="currentColor" fillOpacity="0.4" fontSize="7" fontFamily="var(--font-mono)" textAnchor="end">128 × 64 PIXEL ROLLING BUFFER</text>
+            
+            {/* Scope Display Screen */}
+            <rect x="8" y="22" width="309" height="46" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
+            <line x1="8" y1="45" x2="317" y2="45" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 2" strokeOpacity="0.15" />
+            
+            {/* Cardiac ECG Spline (P-Q-R-S-T wave) cleanly placed between y=28 and y=60 */}
             <path
-              d="M 10 29 L 50 29 Q 60 25 70 29 L 85 29 L 90 34 L 100 8 L 108 48 L 115 29 L 140 29 Q 155 22 170 29 L 230 29 L 235 34 L 245 8 L 253 48 L 260 29 L 285 29 Q 300 22 315 29 L 390 29"
+              d="M 12 45 L 35 45 Q 42 41 49 45 L 60 45 L 64 49 L 71 28 L 77 60 L 82 45 L 98 45 Q 106 40 114 45 L 145 45 Q 152 41 159 45 L 170 45 L 174 49 L 181 28 L 187 60 L 192 45 L 208 45 Q 216 40 224 45 L 255 45 Q 262 41 269 45 L 280 45 L 284 49 L 291 28 L 297 60 L 302 45 L 313 45"
               fill="none"
               stroke={accentColor}
               strokeWidth="1.8"
             />
-            <text x="15" y="14" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">SSD1306 OLED BUFFER // ECG TRACE</text>
           </g>
 
-          {/* Serial Telemetry Block */}
-          <g transform="translate(440, 36)">
-            <rect width="210" height="58" rx="2" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" />
-            <text x="14" y="22" fill="var(--text-primary)" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="600">SERIAL & BLUETOOTH</text>
-            <text x="14" y="38" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">115200 Baud Telemetry Stream</text>
-            <text x="14" y="49" fill={accentColor} fontSize="7.5" fontFamily="var(--font-mono)">JITTER FREE SAMPLING: 0% LOSS</text>
+          <line x1="385" y1="264" x2="373" y2="264" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
+
+          {/* Module 2: Serial Telemetry Stream */}
+          <g transform="translate(385, 226)">
+            <rect width="155" height="76" rx="3" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="1" />
+            <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">SERIAL &amp; BLUETOOTH</text>
+            <text x="12" y="38" fill="currentColor" fillOpacity="0.55" fontSize="8" fontFamily="var(--font-mono)">115200 Baud UART Stream</text>
+            <text x="12" y="52" fill={accentColor} fontSize="7.5" fontFamily="var(--font-mono)">JITTER-FREE: 0% LOSS</text>
+            <text x="12" y="66" fill="currentColor" fillOpacity="0.4" fontSize="7" fontFamily="var(--font-mono)">STREAM LATENCY: &lt; 2ms</text>
+          </g>
+
+          <line x1="556" y1="264" x2="542" y2="264" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
+
+          {/* Module 3: Queue Receiver Dequeue Task */}
+          <g transform="translate(556, 226)">
+            <rect width="142" height="76" rx="3" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.2" />
+            <text x="12" y="20" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">xQueueReceive()</text>
+            <text x="12" y="38" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)">Async Sample Dequeue</text>
+            <text x="12" y="52" fill="currentColor" fillOpacity="0.5" fontSize="7.5" fontFamily="var(--font-mono)">ZERO-COPY HANDOFF</text>
+            <text x="12" y="66" fill={accentColor} fontSize="7" fontFamily="var(--font-mono)">NON-BLOCKING WORKER</text>
           </g>
         </g>
 
         {/* Telemetry Footer */}
-        <g transform="translate(50, 325)">
-          <text x="0" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">TASK PINNING: xTaskCreatePinnedToCore()</text>
-          <text x="320" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">DISCLAIMER: ENGINEERING SENSOR PROTOTYPE</text>
+        <g transform="translate(46, 340)">
+          <text x="0" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">SMP TASK PINNING: xTaskCreatePinnedToCore()</text>
+          <text x="334" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)" textAnchor="middle">CORE 0: SAMPLING ISR // CORE 1: DISPLAY &amp; COMM</text>
+          <text x="669" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)" textAnchor="end">SENSOR TELEMETRY PROTOTYPE</text>
         </g>
       </svg>
     </div>

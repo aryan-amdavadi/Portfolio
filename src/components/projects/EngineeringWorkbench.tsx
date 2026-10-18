@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useId, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Project } from '@/data/projects';
 import {
   ProjectWorkbench,
@@ -51,12 +52,17 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [highlightedDecisionId, setHighlightedDecisionId] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const uniqueId = useId();
   const linkCursor = useCursorHandlers('link');
   const exploreCursor = useCursorHandlers('explore');
   const containerRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const nodes = useMemo(() => workbenchData?.nodes || [], [workbenchData]);
   const edges = useMemo(() => workbenchData?.edges || [], [workbenchData]);
@@ -77,11 +83,14 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
   useEffect(() => {
     if (isFullscreen) {
       document.body.style.overflow = 'hidden';
+      document.body.classList.add('workbench-fullscreen-active');
     } else {
       document.body.style.overflow = '';
+      document.body.classList.remove('workbench-fullscreen-active');
     }
     return () => {
       document.body.style.overflow = '';
+      document.body.classList.remove('workbench-fullscreen-active');
     };
   }, [isFullscreen]);
 
@@ -275,7 +284,7 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
     }
   };
 
-  return (
+  const workbenchContent = (
     <div
       ref={containerRef}
       className={`workbench-container ${mode === 'compact' ? 'mode-compact' : 'mode-full'} ${
@@ -290,15 +299,47 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
       } as React.CSSProperties}
     >
       {/* 1. Command Center Chrome / Telemetry Bar */}
-      <header className="workbench-chrome">
+      <div className="workbench-chrome" role="toolbar" aria-label="Workbench command bar">
         <div className="workbench-chrome-left">
-          <div className="workbench-badge-group">
-            <span className="workbench-status-dot pulse" aria-hidden="true" />
-            <span className="workbench-badge">SYSTEM WORKBENCH</span>
-            <span className="workbench-sep">/</span>
-            <span className="workbench-subsystem">{subsystem}</span>
+          <div className="workbench-chrome-left-inner">
+            {isFullscreen && (
+              <button
+                type="button"
+                className="workbench-back-btn"
+                onClick={toggleFullscreen}
+                aria-label="Back to normal view (Esc)"
+                title="Back to normal view (Esc)"
+                {...linkCursor}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+                <span>BACK</span>
+                <span className="back-hint">(ESC)</span>
+              </button>
+            )}
+
+            <div className="workbench-title-block">
+              <div className="workbench-badge-group">
+                <span className="workbench-status-dot pulse" aria-hidden="true" />
+                <span className="workbench-badge">SYSTEM WORKBENCH</span>
+                <span className="workbench-sep">/</span>
+                <span className="workbench-subsystem">{subsystem}</span>
+              </div>
+              <h4 className="workbench-title">{systemTitle}</h4>
+            </div>
           </div>
-          <h4 className="workbench-title">{systemTitle}</h4>
         </div>
 
         {/* Center: Lens Navigation Tabs */}
@@ -416,7 +457,7 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
             </button>
           )}
         </div>
-      </header>
+      </div>
 
       {/* Verified Architectural Scope Disclaimer */}
       {verifiedScopeNote && (
@@ -513,8 +554,8 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
 
                 {/* Architectural Blueprint Grid Pattern */}
                 <pattern id={`${uniqueId}-grid`} width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--border-subtle)" strokeWidth="0.6" strokeOpacity="0.4" />
-                  <circle cx="0" cy="0" r="1" fill="var(--border-strong)" opacity="0.6" />
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--wb-grid-stroke)" strokeWidth="0.8" />
+                  <circle cx="0" cy="0" r="1.2" fill="var(--wb-grid-dot)" />
                 </pattern>
               </defs>
 
@@ -522,17 +563,26 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
               <rect width="100%" height="100%" fill={`url(#${uniqueId}-grid)`} />
 
               {/* Technical Corner Brackets */}
-              <g className="stage-corner-brackets" stroke="var(--border-strong)" strokeWidth="1.5" fill="none" opacity="0.5">
-                <path d="M 24 38 L 24 24 L 38 24" />
-                <path d="M 936 38 L 936 24 L 922 24" />
-                <path d="M 24 442 L 24 456 L 38 456" />
-                <path d="M 936 442 L 936 456 L 922 456" />
+              <g className="stage-corner-brackets" stroke="var(--wb-cad-corner)" strokeWidth="1.5" fill="none">
+                <path d="M 20 34 L 20 20 L 34 20" />
+                <path d="M 940 34 L 940 20 L 926 20" />
+                <path d="M 20 446 L 20 460 L 34 460" />
+                <path d="M 940 446 L 940 460 L 926 460" />
               </g>
 
-              {/* Subtle Center Crosshairs */}
-              <g className="stage-crosshairs" opacity="0.2">
-                <line x1="480" y1="24" x2="480" y2="456" stroke="var(--border-subtle)" strokeDasharray="3 6" />
-                <line x1="24" y1="240" x2="936" y2="240" stroke="var(--border-subtle)" strokeDasharray="3 6" />
+              {/* Corner Coordinate Badges */}
+              <g className="stage-coord-labels" fill="var(--wb-cad-text)" fontFamily="var(--font-mono)" fontSize="7.5" opacity="0.65">
+                <text x="24" y="16">0,0 [INGRESS ORIGIN]</text>
+                <text x="830" y="16">960,0 [HARDWARE BUS]</text>
+                <text x="24" y="474">0,480 [TOPOLOGY FRAME]</text>
+                <text x="850" y="474">960,480 [TERMINAL]</text>
+              </g>
+
+              {/* Center Crosshairs */}
+              <g className="stage-crosshairs" stroke="var(--wb-grid-stroke)" strokeWidth="1" opacity="0.6">
+                <line x1="480" y1="20" x2="480" y2="460" strokeDasharray="3 6" />
+                <line x1="20" y1="240" x2="940" y2="240" strokeDasharray="3 6" />
+                <circle cx="480" cy="240" r="4.5" fill="none" stroke="var(--wb-cad-corner)" />
               </g>
 
               {/* Connecting Directed Edges (Orthogonal Bezier Paths) */}
@@ -796,6 +846,10 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
 
               {/* Step Overview */}
               <div className="flow-step-hero">
+                <div className="flow-hero-badge-row">
+                  <span className="flow-hero-phase-tag">PHASE // {activeStep.phase.toUpperCase()}</span>
+                  <span className="flow-hero-step-tag">STEP 0{activeStep.stepNumber}</span>
+                </div>
                 <h5 className="flow-hero-title">{activeStep.title}</h5>
                 <p className="flow-hero-summary">{activeStep.summary}</p>
               </div>
@@ -805,11 +859,25 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
                 {activeStep.inputPayload && (
                   <div className="flow-dossier-card in-card">
                     <div className="dossier-card-header">
-                      <span className="dossier-tag in-tag">01 // INPUT INGRESS</span>
+                      <div className="dossier-tag-group">
+                        <span className="dossier-icon">⇲</span>
+                        <span className="dossier-tag in-tag">01 // INGRESS DATA CONTRACT</span>
+                      </div>
                       <span className="dossier-protocol">SOURCE STATE</span>
                     </div>
                     <div className="dossier-card-body">
-                      <code className="dossier-code">{activeStep.inputPayload}</code>
+                      <div className="dossier-terminal-box">
+                        <div className="dossier-terminal-bar">
+                          <div className="term-dots">
+                            <span className="term-dot dot-red" />
+                            <span className="term-dot dot-yellow" />
+                            <span className="term-dot dot-green" />
+                          </div>
+                          <span className="term-title">payload.json</span>
+                          <span className="term-format">FORMAT: JSON-RPC</span>
+                        </div>
+                        <code className="dossier-code">{activeStep.inputPayload}</code>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -817,10 +885,17 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
                 {activeStep.processingAction && (
                   <div className="flow-dossier-card proc-card">
                     <div className="dossier-card-header">
-                      <span className="dossier-tag proc-tag">02 // COMPUTATIONAL ENGINE</span>
+                      <div className="dossier-tag-group">
+                        <span className="dossier-icon">⚙</span>
+                        <span className="dossier-tag proc-tag">02 // COMPUTATIONAL ENGINE</span>
+                      </div>
                       <span className="dossier-protocol">TRANSFORMATION</span>
                     </div>
                     <div className="dossier-card-body">
+                      <div className="dossier-pipeline-badge">
+                        <span className="pipeline-dot pulse" />
+                        <span className="pipeline-label">STATE ENGINE TRANSFORM</span>
+                      </div>
                       <p className="dossier-text">{activeStep.processingAction}</p>
                     </div>
                   </div>
@@ -829,10 +904,17 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
                 {activeStep.outputResult && (
                   <div className="flow-dossier-card out-card">
                     <div className="dossier-card-header">
-                      <span className="dossier-tag out-tag">03 // VERIFIED OUTPUT</span>
+                      <div className="dossier-tag-group">
+                        <span className="dossier-icon">✓</span>
+                        <span className="dossier-tag out-tag">03 // VERIFIED OUTPUT</span>
+                      </div>
                       <span className="dossier-protocol">POST-CONDITION</span>
                     </div>
                     <div className="dossier-card-body">
+                      <div className="dossier-verified-badge">
+                        <span className="verified-check">✓</span>
+                        <span className="verified-status">PASS // DETERMINISTIC POST-CONDITION</span>
+                      </div>
                       <p className="dossier-text">{activeStep.outputResult}</p>
                     </div>
                   </div>
@@ -1030,5 +1112,11 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
       </div>
     </div>
   );
+
+  if (isFullscreen && mounted && typeof document !== 'undefined') {
+    return createPortal(workbenchContent, document.body);
+  }
+
+  return workbenchContent;
 };
 export default EngineeringWorkbench;
