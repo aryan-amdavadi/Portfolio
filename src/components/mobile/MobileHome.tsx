@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { MobileWorkbench } from './MobileWorkbench';
 import Link from 'next/link';
 import { projects, type Project } from '@/data/projects';
 
@@ -43,6 +44,7 @@ export function MobileHome() {
         <p className="folio-stack">{project.technology.join(' · ')}</p>
         <Link className="folio-action" href={'/projects/' + project.id}>Read case study <span>↗</span></Link>
         <ProjectResources project={project} />
+        <MobileWorkbench project={project} />
       </article>
       <Link href="/projects">Browse the project archive →</Link>
     </section>

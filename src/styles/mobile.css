@@ -50,3 +50,20 @@
 .folio-pager select { width: 100%; min-height: 44px; background: var(--bg-base); color: var(--text-primary); border: 0; font: inherit; }
 .folio-process { padding-left: 2rem; margin: 0; }
 .folio-process li { padding: .6rem; border-bottom: 1px solid var(--folio-rule); }
+
+.folio-bench { padding: 1rem; background: var(--bg-base); border: 1px solid var(--folio-rule); display: grid; gap: .75rem; }
+.folio-feature:has(.folio-bench) { border: 0; padding-inline: 0; }
+.folio-bench h3 { font-size: 1.65rem; }
+.folio-topology { display: grid; grid-template-columns: 48px 1fr; align-items: start; }
+.folio-topology svg { fill: none; stroke: var(--folio-rule); stroke-width: 1; }
+.folio-topology path[data-active="true"] { stroke: var(--folio-ink); stroke-width: 2.4; }
+.folio-nodes { display: grid; grid-auto-rows: 72px; align-items: center; }
+.folio-nodes button { text-align: left; padding: .25rem .5rem; display: flex; gap: .6rem; align-items: center; line-height: 1.2; }
+.folio-nodes button[aria-pressed="true"] { border: 2px solid var(--folio-ink); font-weight: 600; }
+.folio-nodes button span { font: .8rem var(--font-mono); color: var(--folio-ink); }
+.folio-bench .folio-pager { justify-content: space-between; }
+.folio-bench button:disabled { opacity: .45; }
+.folio-node-detail { border-top: 1px solid var(--folio-rule); padding-top: .75rem; display: grid; gap: .5rem; }
+.folio-node-detail h4 { font-size: 1.1rem; margin: 0; }
+.folio-node-detail li { margin-block: .5rem; }
+.folio-scope { font-size: .9rem; }

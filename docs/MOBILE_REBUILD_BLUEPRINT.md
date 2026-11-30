@@ -22,3 +22,14 @@ The desktop Workbench uses a 960 × 480 SVG, 180-unit nodes, percentage coordina
 ## Verification
 
 Check every route at 360, 375, 390, 430, 768 and 1024 pixels, both themes, then desktop. Exercise menu focus, anchors, all project nodes, details, resize, reverse scrolling, reduced motion and unavailable WebGL. Compare actual document bounds and sculpture pose. Run lint, typecheck, route/data tests and a production build. Record available browser engines and distinguish emulation from physical hardware. Commit each phase independently.
+
+## Workbench evidence
+
+| Project | Source revision | Implementation inspected |
+| --- | --- | --- |
+| SplitSphere | 8955f75 | apps/api expense service, split utilities and balance/utils/balance.utils.ts |
+| RapaportCalculator | 9607f6d | backend/src/services/importService.ts and calculateService.ts |
+| SecretSpeak | b4901ab | language-engine/src/tokenizer.ts, translator.ts and language.ts |
+| Tabster | 0d850ca | backend/server.js and frontend Products, Cart, Checkout and OrderHistory components |
+| EngiNexus | 9fe1705 | app/api/projects/[id]/team/route.ts, lib/team-formation.ts and prisma/schema.prisma |
+| PulseSync | portfolio documentation only | Documented sensing, FreeRTOS and OLED prototype. Firmware behavior and timing have no independent validation. |
