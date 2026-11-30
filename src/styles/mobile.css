@@ -67,3 +67,14 @@
 .folio-node-detail h4 { font-size: 1.1rem; margin: 0; }
 .folio-node-detail li { margin-block: .5rem; }
 .folio-scope { font-size: .9rem; }
+
+.folio-study .folio-intro h1 { font-size: clamp(3rem, 11vw, 5rem); }
+.folio-study > section { padding-block: 2rem; }
+.folio-study details { border-top: 1px solid var(--folio-rule); }
+.folio-study summary { cursor: pointer; padding-block: .75rem; }
+.folio-study dl { margin: .75rem 0; }
+.folio-study dt { font-weight: 600; }
+.folio-study dd { margin: 0 0 .75rem; }
+.folio-study article h3 { font-size: 1.5rem; margin-bottom: .5rem; }
+.folio-study article p + p { margin-top: .5rem; }
+.folio-neighbors { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--folio-rule); }
