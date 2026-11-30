@@ -1,5 +1,6 @@
 'use client';
 
+import { Presentation } from '@/components/mobile/Presentation';
 import React, { useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import gsap from 'gsap';
@@ -80,7 +81,7 @@ export default function Home() {
 
   return (
     <>
-      <WebGLCanvas />
+      <Presentation mobile={null} desktop={<WebGLCanvas />} />
 
 
 

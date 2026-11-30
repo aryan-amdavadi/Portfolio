@@ -78,35 +78,6 @@ export const ScrollOrchestrator = () => {
       tl.to(EngineState, { sculptureX: SpatialLanes.DESKTOP_LEFT, ease: 'power1.inOut' }, 0.9);
     });
 
-    // Mobile
-    mm.add("(max-width: 768px)", () => {
-      // Set initial position for mobile
-      EngineState.sculptureX = SpatialLanes.MOBILE_RIGHT;
-
-      timelineRef.current = gsap.timeline({
-        scrollTrigger: {
-          trigger: '#main-content',
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1,
-          onUpdate: (self) => {
-            EngineState.scrollProgress = self.progress;
-          }
-        }
-      });
-
-      const tl = timelineRef.current;
-      
-      tl.to(EngineState, { sculptureRotY: Math.PI * 2, ease: 'none' }, 0);
-
-      // Reduced movement for mobile, push z back more to ensure it fits
-      tl.to(EngineState, { sculptureX: SpatialLanes.MOBILE_LEFT, sculptureZ: -4, cameraZ: 12, ease: 'power1.inOut' }, 0.1);
-      tl.to(EngineState, { sculptureX: SpatialLanes.MOBILE_RIGHT, ease: 'power1.inOut' }, 0.3);
-      tl.to(EngineState, { sculptureX: SpatialLanes.MOBILE_RIGHT, sculptureZ: -6, ease: 'power1.inOut' }, 0.5);
-      tl.to(EngineState, { sculptureX: SpatialLanes.MOBILE_RIGHT, sculptureZ: -4, ease: 'power1.inOut' }, 0.7);
-      tl.to(EngineState, { sculptureX: SpatialLanes.MOBILE_LEFT, ease: 'power1.inOut' }, 0.9);
-    });
-
     return () => {
       mm.revert(); 
     };

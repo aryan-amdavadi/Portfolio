@@ -1,4 +1,5 @@
 import { Presentation } from '../mobile/Presentation';
+import { MobileSculpture } from '../mobile/MobileSculpture';
 import { MobileNavigation } from '../mobile/MobileNavigation';
 import { GhostFibersBackground } from '../backgrounds/GhostFibersBackground';
 import { ExperienceBootstrap } from './ExperienceBootstrap';
@@ -17,7 +18,7 @@ export const Shell: React.FC<ShellProps> = ({ children }) => {
       <a href="#main-content" className="sr-only focus:not-sr-only">
         Skip to content
       </a>
-      <Presentation mobile={<MobileNavigation />} desktop={<>
+      <Presentation mobile={<><MobileSculpture /><MobileNavigation /></>} desktop={<>
         <GhostFibersBackground /><ExperienceBootstrap />
         <CustomCursor /><ScrollOrchestrator /><Navigation />
       </>} />
