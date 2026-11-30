@@ -1,3 +1,5 @@
+import { Presentation } from '@/components/mobile/Presentation';
+import { MobileArchive } from '@/components/mobile/MobileHome';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { projects } from '@/data/projects';
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProjectsIndexPage() {
+function DesktopArchive() {
   return (
     <main className="projects-archive-page">
       {/* Header & Breadcrumbs */}
@@ -149,4 +151,8 @@ export default function ProjectsIndexPage() {
       </footer>
     </main>
   );
+}
+
+export default function ProjectsIndexPage() {
+  return <Presentation mobile={<MobileArchive />} desktop={<DesktopArchive />} />;
 }

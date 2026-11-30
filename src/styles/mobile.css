@@ -21,3 +21,32 @@
 
 .folio-scene { position: fixed; inset: 0; z-index: -1; pointer-events: none; color: var(--folio-ink); }
 .folio-scene svg { position: absolute; left: 74%; top: 37%; width: min(48vw, 16rem); transform: translate(-50%, -50%); opacity: .34; }
+
+.folio { position: relative; max-width: 44rem; margin-inline: auto; padding: 0 max(var(--folio-gutter), env(safe-area-inset-right)) max(3rem, env(safe-area-inset-bottom)) max(var(--folio-gutter), env(safe-area-inset-left)); font: 1rem/1.55 var(--font-sans); color: var(--text-primary); overflow-wrap: anywhere; }
+.folio :is(h1,h2,h3,p) { margin: 0; }
+.folio :is(h1,h2,h3) { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.045em; text-wrap: balance; }
+.folio h1 { font-size: clamp(3.6rem, 13vw, 6.3rem); line-height: .98; }
+.folio h2 { font-size: clamp(2.25rem, 8vw, 3.75rem); line-height: 1.07; }
+.folio h3 { font-size: 2rem; line-height: 1.12; }
+.folio h1 span, .folio small { color: var(--folio-ink); }
+.folio p { max-width: 55ch; color: var(--text-secondary); }
+.folio small, .folio-stack { font: .8rem/1.6 var(--font-mono); }
+.folio small { text-transform: uppercase; letter-spacing: .09em; }
+.folio a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .22em; }
+.folio .folio-action { justify-content: space-between; gap: 2rem; width: fit-content; padding: .6rem 1rem; background: var(--text-primary); color: var(--bg-base); text-decoration: none; }
+.folio-hero, .folio-intro, .folio > section, .folio-entry, .folio-feature { display: grid; align-content: center; gap: 1rem; }
+.folio-hero { min-height: min(44rem, calc(90svh - 3.5rem)); padding-block: var(--folio-section); }
+.folio-hero h1 { margin-bottom: .5rem; }
+.folio-hero p { max-width: 32ch; }
+.folio-hero a { margin-top: 1rem; }
+.folio-intro, .folio > section { padding-block: var(--folio-section); }
+.folio > section, .folio-entry { border-top: 1px solid var(--folio-rule); }
+.folio-entry { padding-block: 2rem; }
+.folio-feature { border-left: 2px solid var(--folio-ink); padding: .5rem 0 .5rem 1rem; margin-block: 1rem; }
+.folio-links, .folio-pager { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.folio-pager { flex-wrap: nowrap; gap: .5rem; }
+.folio-pager button { width: 44px; flex-shrink: 0; }
+.folio-pager label { flex: 1; min-width: 0; font: .8rem var(--font-mono); }
+.folio-pager select { width: 100%; min-height: 44px; background: var(--bg-base); color: var(--text-primary); border: 0; font: inherit; }
+.folio-process { padding-left: 2rem; margin: 0; }
+.folio-process li { padding: .6rem; border-bottom: 1px solid var(--folio-rule); }
