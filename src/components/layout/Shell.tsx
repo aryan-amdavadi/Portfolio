@@ -1,12 +1,12 @@
+'use client';
+
+import dynamic from 'next/dynamic';
 import { Presentation } from '../mobile/Presentation';
 import { MobileSculpture } from '../mobile/MobileSculpture';
 import { MobileNavigation } from '../mobile/MobileNavigation';
-import { GhostFibersBackground } from '../backgrounds/GhostFibersBackground';
-import { ExperienceBootstrap } from './ExperienceBootstrap';
 import React from 'react';
-import { Navigation } from './Navigation';
-import { CustomCursor } from '../cursor/CustomCursor';
-import { ScrollOrchestrator } from './ScrollOrchestrator';
+
+const DesktopShell = dynamic(() => import('../desktop/DesktopShell'));
 
 interface ShellProps {
   children: React.ReactNode;
@@ -15,15 +15,12 @@ interface ShellProps {
 export const Shell: React.FC<ShellProps> = ({ children }) => {
   return (
     <>
-      <a href="#main-content" className="sr-only focus:not-sr-only">
+      <a href="#main-content" className="sr-only skip-link">
         Skip to content
       </a>
-      <Presentation mobile={<><MobileSculpture /><MobileNavigation /></>} desktop={<>
-        <GhostFibersBackground /><ExperienceBootstrap />
-        <CustomCursor /><ScrollOrchestrator /><Navigation />
-      </>} />
+      <Presentation mobile={<><MobileSculpture /><MobileNavigation /></>} desktop={<DesktopShell />} />
 
-      <div id="main-content">
+      <div id="main-content" tabIndex={-1}>
         {children}
       </div>
     </>

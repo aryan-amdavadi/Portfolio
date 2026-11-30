@@ -51,7 +51,7 @@ export const ProjectSystemVisual: React.FC<ProjectSystemVisualProps> = ({ projec
           <span className="chrome-label">{project.figureLabel || `FIG. ARCHITECTURE // ${project.id.toUpperCase()}`}</span>
         </div>
         <div className="chrome-right">
-          <span className="chrome-status-badge">TOPOLOGY // VERIFIED</span>
+          <span className="chrome-status-badge">SYSTEM SCHEMATIC</span>
         </div>
       </div>
 
@@ -60,8 +60,8 @@ export const ProjectSystemVisual: React.FC<ProjectSystemVisualProps> = ({ projec
       </div>
 
       <div className="atlas-visual-footer">
-        <span className="footer-coord">SCALE // 1:1 VECTOR MAPPING</span>
-        <span className="footer-legend">PROJECTION // STRUCTURAL DIRECTED GRAPH</span>
+        <span className="footer-coord">SCHEMATIC VIEW</span>
+        <span className="footer-legend">ENGINEERING PORTFOLIO</span>
       </div>
     </div>
   );
@@ -125,12 +125,12 @@ const SplitSphereVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
 
           {/* Header Tab */}
           <rect x="28" y="24" width="210" height="22" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
-          <text x="40" y="39" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">01 // RAW EXPENSE GRAPH (CYCLIC)</text>
+          <text x="40" y="39" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">01 // EXAMPLE DEBT GRAPH</text>
           <text x="334" y="39" fill="currentColor" fillOpacity="0.45" fontSize="8" fontFamily="var(--font-mono)" textAnchor="end">5 CYCLIC TRANSFERS</text>
 
           {/* RAW TRANSACTIONS: Dotted & Dashed Vectors with Precise Tangent Arrows */}
 
-          {/* Transfer 1: Alice → Bob ($45.00) */}
+          {/* Transfer 1: Alice → Bob ($140.00) */}
           <path
             d="M 129 108 Q 187 86 244 106"
             fill="none"
@@ -141,9 +141,9 @@ const SplitSphereVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
             markerEnd="url(#arrow-raw)"
           />
           <rect x="170" y="75" width="35" height="15" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
-          <text x="187.5" y="86" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$45.00</text>
+          <text x="187.5" y="86" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$140.00</text>
 
-          {/* Transfer 2: Bob → Dana ($60.00) */}
+          {/* Transfer 2: Bob → Dana ($30.00) */}
           <path
             d="M 276 139 Q 296 177 278 212"
             fill="none"
@@ -154,9 +154,9 @@ const SplitSphereVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
             markerEnd="url(#arrow-raw)"
           />
           <rect x="286" y="169" width="35" height="15" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
-          <text x="303.5" y="180" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$60.00</text>
+          <text x="303.5" y="180" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$30.00</text>
 
-          {/* Transfer 3: Dana → Charlie ($35.00) */}
+          {/* Transfer 3: Dana → Charlie ($40.00) */}
           <path
             d="M 246 244 Q 187 264 131 246"
             fill="none"
@@ -167,9 +167,9 @@ const SplitSphereVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
             markerEnd="url(#arrow-raw)"
           />
           <rect x="170" y="259" width="35" height="15" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
-          <text x="187.5" y="270" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$35.00</text>
+          <text x="187.5" y="270" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$40.00</text>
 
-          {/* Transfer 4: Charlie → Alice ($70.00) */}
+          {/* Transfer 4: Charlie → Alice ($80.00) */}
           <path
             d="M 99 213 Q 79 177 97 141"
             fill="none"
@@ -180,9 +180,9 @@ const SplitSphereVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
             markerEnd="url(#arrow-raw)"
           />
           <rect x="53" y="169" width="35" height="15" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
-          <text x="70.5" y="180" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$70.00</text>
+          <text x="70.5" y="180" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$80.00</text>
 
-          {/* Transfer 5: Alice → Dana ($40.00 Cross-Transfer) */}
+          {/* Transfer 5: Alice → Dana ($25.00 Cross-Transfer) */}
           <line
             x1="124"
             y1="130"
@@ -195,7 +195,7 @@ const SplitSphereVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
             markerEnd="url(#arrow-raw)"
           />
           <rect x="170" y="169" width="35" height="15" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
-          <text x="187.5" y="180" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$40.00</text>
+          <text x="187.5" y="180" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">$25.00</text>
 
           {/* Participant Nodes (Stage 1) */}
           {/* Peer A */}
@@ -251,7 +251,7 @@ const SplitSphereVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
             <text y="-14" fill="var(--text-primary)" fontSize="7.5" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">minCashFlow</text>
             <text y="-2" fill={accentColor} fontSize="7" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">SOLVER</text>
             <line x1="-16" y1="8" x2="16" y2="8" stroke="var(--border-subtle)" strokeWidth="1" />
-            <text y="20" fill="currentColor" fillOpacity="0.5" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">O(V+E)</text>
+            <text y="20" fill="currentColor" fillOpacity="0.5" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">ITERATE</text>
             <text y="30" fill="currentColor" fillOpacity="0.5" fontSize="6.5" fontFamily="var(--font-mono)" textAnchor="middle">GREEDY</text>
             <text y="40" fill={accentColor} fontSize="6.5" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">REDUCE</text>
           </g>
@@ -267,7 +267,7 @@ const SplitSphereVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
 
           {/* Header Tab */}
           <rect x="414" y="24" width="236" height="22" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
-          <text x="426" y="39" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">02 // RESOLVED SETTLEMENTS (ACYCLIC)</text>
+          <text x="426" y="39" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">02 // SUGGESTED SETTLEMENTS</text>
           <text x="720" y="39" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" textAnchor="end">3 TRANSFERS (N - 1)</text>
 
           {/* OPTIMIZED SETTLEMENT VECTORS: Solid & High-Contrast Direct Chords */}
@@ -354,7 +354,7 @@ const SplitSphereVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
           <circle cx="0" cy="0" r="3" fill="#FB7185" />
           <text x="8" y="3" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">RAW GRAPH: 5 CYCLIC TRANSFERS</text>
           <circle cx="240" cy="0" r="3" fill={accentColor} />
-          <text x="248" y="3" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">OPTIMIZED: 3 DIRECT SETTLEMENTS (N - 1)</text>
+          <text x="248" y="3" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">PLAN: 3 DIRECT SETTLEMENTS (N - 1)</text>
           <text x="540" y="3" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">BALANCE CONSERVATION: ΣΔ = $0.00</text>
         </g>
       </svg>
@@ -383,8 +383,8 @@ const RapaportVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => {
         {/* SECTION 1: 2D PRICING MATRIX GRID (Left) */}
         <g transform="translate(40, 40)">
           <rect width="360" height="220" rx="3" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1" />
-          <text x="14" y="22" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">CARAT / CLARITY MATRIX // 2D INDEX</text>
-          <text x="345" y="22" fill="currentColor" fillOpacity="0.4" fontSize="9" fontFamily="var(--font-mono)" textAnchor="end">POSTGRES TABLE</text>
+          <text x="14" y="22" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">COLOR / CLARITY EXAMPLE</text>
+          <text x="345" y="22" fill="currentColor" fillOpacity="0.4" fontSize="9" fontFamily="var(--font-mono)" textAnchor="end">EXAMPLE RATES</text>
 
           {/* Matrix Columns (Color Grades) */}
           <g transform="translate(70, 40)">
@@ -469,8 +469,8 @@ const RapaportVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => {
           {/* Step 2 */}
           <g transform="translate(14, 95)">
             <rect width="260" height="32" rx="2" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" />
-            <text x="12" y="20" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600">02 // ZOD COORDINATE SANITIZER</text>
-            <text x="248" y="20" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" textAnchor="end">VERIFIED</text>
+            <text x="12" y="20" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600">02 // EXCELJS ROW IMPORT</text>
+            <text x="248" y="20" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" textAnchor="end">PRICE ROWS</text>
           </g>
 
           <line x1="144" y1="127" x2="144" y2="142" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-pipeline)" />
@@ -478,16 +478,16 @@ const RapaportVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => {
           {/* Step 3 */}
           <g transform="translate(14, 145)">
             <rect width="260" height="42" rx="2" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.2" />
-            <text x="12" y="18" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-mono)" fontWeight="700">03 // TANSTACK VALUATION QUERY</text>
-            <text x="12" y="32" fill={accentColor} fontSize="8.5" fontFamily="var(--font-mono)">RATE: $14,200 × CARAT × (1 - DISC%)</text>
+            <text x="12" y="18" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-mono)" fontWeight="700">03 // PRISMA PRICE LOOKUP</text>
+            <text x="12" y="32" fill={accentColor} fontSize="8.5" fontFamily="var(--font-mono)">TOTAL = RATE × CARAT × (1 + ADJUSTMENT / 100)</text>
           </g>
         </g>
 
         {/* Telemetry Footer Row */}
         <g transform="translate(50, 310)">
-          <text x="0" y="0" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">COORDINATE LOOKUP LATENCY: &lt; 1ms</text>
-          <text x="260" y="0" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">ATOMIC BATCH PRISMA ROLLBACK ON ERROR</text>
-          <text x="560" y="0" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">INDEXED POSTGRES ENGINE</text>
+          <text x="0" y="0" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">LOOKUP BY SHAPE, GRADE AND WEIGHT</text>
+          <text x="260" y="0" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">MOST RECENT MATCHING PRICE ROW</text>
+          <text x="560" y="0" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">POSTGRESQL</text>
         </g>
       </svg>
     </div>
@@ -504,7 +504,7 @@ const SecretSpeakVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
         viewBox="0 0 760 360"
         className="atlas-svg"
         role="img"
-        aria-label="SecretSpeak procedural token-to-symbol lattice diagram"
+        aria-label="SecretSpeak seeded word, number and punctuation translation"
       >
         <defs>
           <marker id="arrow-symbol" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -514,21 +514,21 @@ const SecretSpeakVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
 
         {/* Top Tier: Source Tokens */}
         <g transform="translate(60, 40)">
-          <text x="0" y="-12" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">REGISTER 01 // NORMALIZED INPUT TOKENS</text>
+          <text x="0" y="-12" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">REGISTER 01 // INPUT TOKENS</text>
 
           <g transform="translate(0, 0)">
             <rect width="180" height="40" rx="2" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
-            <text x="14" y="24" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600">TOKEN_01: &quot;KERNEL&quot;</text>
+            <text x="14" y="24" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600">TOKEN_01: &quot;go&quot;</text>
           </g>
 
           <g transform="translate(230, 0)">
             <rect width="180" height="40" rx="2" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
-            <text x="14" y="24" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600">TOKEN_02: &quot;BUFFER&quot;</text>
+            <text x="14" y="24" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600">TOKEN_02: &quot;2&quot;</text>
           </g>
 
           <g transform="translate(460, 0)">
             <rect width="180" height="40" rx="2" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
-            <text x="14" y="24" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600">TOKEN_03: &quot;SYNTAX&quot;</text>
+            <text x="14" y="24" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600">TOKEN_03: &quot;!&quot;</text>
           </g>
         </g>
 
@@ -544,7 +544,7 @@ const SecretSpeakVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
             DETERMINISTIC PROCEDURAL MAPPING ENGINE
           </text>
           <text x="220" y="44" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle">
-            POSTGRESQL SEED MATRIX // BIJECTIVE 1:1 SYMBOL BINDING
+            SEED // LNG-X82A-K91P-Q72M
           </text>
         </g>
 
@@ -556,29 +556,29 @@ const SecretSpeakVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
         {/* Bottom Tier: Structured Procedural Glyphs */}
         <g transform="translate(60, 260)">
           <text x="0" y="55" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">
-            REGISTER 02 // LOSSLESS SYMBOLIC EMISSION (BIDIRECTIONAL DECODE VERIFIED)
+            REGISTER 02 // OUTPUT TOKENS
           </text>
 
           <g transform="translate(0, 0)">
             <rect width="180" height="40" rx="2" fill="var(--bg-surface-elevated)" stroke={accentColor} strokeWidth="1" />
-            <text x="14" y="24" fill={accentColor} fontSize="12" fontFamily="var(--font-mono)" fontWeight="700">⟠-92 // [KRNL_Ω]</text>
+            <text x="14" y="24" fill={accentColor} fontSize="12" fontFamily="var(--font-mono)" fontWeight="700">neigueferrei</text>
           </g>
 
           <g transform="translate(230, 0)">
             <rect width="180" height="40" rx="2" fill="var(--bg-surface-elevated)" stroke={accentColor} strokeWidth="1" />
-            <text x="14" y="24" fill={accentColor} fontSize="12" fontFamily="var(--font-mono)" fontWeight="700">⎊-04 // [BFFR_Ψ]</text>
+            <text x="14" y="24" fill={accentColor} fontSize="12" fontFamily="var(--font-mono)" fontWeight="700">Tio</text>
           </g>
 
           <g transform="translate(460, 0)">
             <rect width="180" height="40" rx="2" fill="var(--bg-surface-elevated)" stroke={accentColor} strokeWidth="1" />
-            <text x="14" y="24" fill={accentColor} fontSize="12" fontFamily="var(--font-mono)" fontWeight="700">⍟-61 // [SYNT_Δ]</text>
+            <text x="14" y="24" fill={accentColor} fontSize="12" fontFamily="var(--font-mono)" fontWeight="700">!</text>
           </g>
         </g>
 
         {/* Verification Invariant Note */}
         <g transform="translate(60, 340)">
           <text x="0" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">
-            DISCLAIMER: PROCEDURAL GENERATION LAB // NON-CRYPTOGRAPHIC LOSSLESS SYNTAX EXPERIMENT
+            WORDS AND NUMBERS USE SEPARATE RULES. PUNCTUATION PASSES THROUGH.
           </text>
         </g>
       </svg>
@@ -587,7 +587,7 @@ const SecretSpeakVisual: React.FC<{ accentColor: string }> = ({ accentColor }) =
 };
 
 /* ==========================================================================
-   4. Tabster: Asynchronous Commerce Order State Machine
+   4. Tabster: Storefront Order Flow
    ========================================================================== */
 const TabsterVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => {
   return (
@@ -596,7 +596,7 @@ const TabsterVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => {
         viewBox="0 0 760 360"
         className="atlas-svg"
         role="img"
-        aria-label="Tabster asynchronous commerce state machine flowchart"
+        aria-label="Tabster product catalog, cart, checkout and order history"
       >
         <defs>
           <marker id="arrow-tabster" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -605,57 +605,57 @@ const TabsterVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => {
         </defs>
 
         {/* Linear State Progression */}
-        {/* State 1: CART_LOCK */}
+        {/* State 1: PRODUCT CATALOG */}
         <g transform="translate(40, 110)">
           <rect width="140" height="85" rx="3" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1.2" />
           <text x="12" y="22" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">STAGE 01</text>
-          <text x="12" y="42" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">CART_LOCK</text>
-          <text x="12" y="60" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Provisional hold</text>
-          <text x="12" y="72" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">Stock TTL: 15 min</text>
+          <text x="12" y="42" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">PRODUCT CATALOG</text>
+          <text x="12" y="60" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Select a product</text>
+          <text x="12" y="72" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">React storefront</text>
         </g>
 
         <line x1="180" y1="152" x2="220" y2="152" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-tabster)" />
 
-        {/* State 2: PAYMENT_INTENT */}
+        {/* State 2: SHOPPING CART */}
         <g transform="translate(220, 110)">
           <rect width="150" height="85" rx="3" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1.2" />
           <text x="12" y="22" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">STAGE 02</text>
-          <text x="12" y="42" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">PAYMENT_INTENT</text>
-          <text x="12" y="60" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Stripe client secret</text>
-          <text x="12" y="72" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Coupon deducted</text>
+          <text x="12" y="42" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">SHOPPING CART</text>
+          <text x="12" y="60" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Items and quantities</text>
+          <text x="12" y="72" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Cart subtotal</text>
         </g>
 
         <line x1="370" y1="152" x2="410" y2="152" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-tabster)" />
 
-        {/* State 3: WEBHOOK_HMAC */}
+        {/* State 3: CHECKOUT */}
         <g transform="translate(410, 110)">
           <rect width="145" height="85" rx="3" fill="var(--bg-surface-elevated)" stroke={accentColor} strokeWidth="1.5" />
-          <text x="12" y="22" fill={accentColor} fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="600">CRITICAL GATE</text>
-          <text x="12" y="42" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">WEBHOOK_HMAC</text>
-          <text x="12" y="60" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Signed signature</text>
-          <text x="12" y="72" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">payment.succeeded</text>
+          <text x="12" y="22" fill={accentColor} fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="600">STAGE 03</text>
+          <text x="12" y="42" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">CHECKOUT</text>
+          <text x="12" y="60" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Delivery and payment</text>
+          <text x="12" y="72" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">Submit order</text>
         </g>
 
         <line x1="555" y1="152" x2="595" y2="152" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-tabster)" />
 
-        {/* State 4: ORDER_FULFILLED */}
+        {/* State 4: ORDER_ORDER RECORDS */}
         <g transform="translate(595, 110)">
           <rect width="130" height="85" rx="3" fill="var(--bg-surface)" stroke={accentColor} strokeWidth="1.2" />
-          <text x="12" y="22" fill={accentColor} fontSize="8.5" fontFamily="var(--font-mono)">FINAL STATE</text>
-          <text x="12" y="42" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">FULFILLED</text>
-          <text x="12" y="60" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Stock committed</text>
-          <text x="12" y="72" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Invoice recorded</text>
+          <text x="12" y="22" fill={accentColor} fontSize="8.5" fontFamily="var(--font-mono)">STAGE 04</text>
+          <text x="12" y="42" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">ORDER RECORDS</text>
+          <text x="12" y="60" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Order history</text>
+          <text x="12" y="72" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Item details</text>
         </g>
 
-        {/* Rollback Branch on Timeout/Failure */}
+        {/* Cart and catalog relationship */}
         <path d="M 295 195 L 295 240 L 110 240 L 110 195" fill="none" stroke="#FB7185" strokeWidth="1.2" strokeDasharray="4 4" />
         <rect x="150" y="230" width="105" height="20" rx="2" fill="var(--bg-base)" stroke="#FB7185" strokeWidth="0.75" />
-        <text x="202" y="244" fill="#FB7185" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">ROLLBACK // RELEASE LOCK</text>
+        <text x="202" y="244" fill="#FB7185" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">PRODUCT LOOKUP</text>
 
         {/* Telemetry Footer */}
         <g transform="translate(50, 310)">
-          <text x="0" y="0" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">CONCURRENCY GUARD: DEFERRED STOCK DECREMENT PREVENTS OVERSOLD INVENTORY</text>
-          <text x="560" y="0" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">STRIPE WEBHOOK HMAC-SHA256</text>
+          <text x="0" y="0" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">GUEST CART IN BROWSER STORAGE. ACCOUNT CART VIA EXPRESS.</text>
+          <text x="560" y="0" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">MYSQL ORDER ROWS</text>
         </g>
       </svg>
     </div>
@@ -672,7 +672,7 @@ const PulseSyncVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
         viewBox="0 0 760 360"
         className="atlas-svg"
         role="img"
-        aria-label="PulseSync dual-core FreeRTOS task pinning and telemetry oscilloscope trace"
+        aria-label="PulseSync documented sensor and OLED display prototype, with illustrative waveform"
       >
         <defs>
           <marker id="arrow-rtos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -687,15 +687,15 @@ const PulseSyncVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
           
           {/* Header Tab */}
           <rect x="30" y="24" width="180" height="22" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
-          <text x="42" y="39" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">CORE 0 // SENSOR ACQUISITION</text>
-          <text x="715" y="39" fill="currentColor" fillOpacity="0.45" fontSize="8" fontFamily="var(--font-mono)" textAnchor="end">PRIORITY: HIGH (250 Hz RTOS ISR)</text>
+          <text x="42" y="39" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">SENSOR ACQUISITION</text>
+          <text x="715" y="39" fill="currentColor" fillOpacity="0.45" fontSize="8" fontFamily="var(--font-mono)" textAnchor="end">DOCUMENTED PROTOTYPE</text>
 
           {/* Processing Card 1: Sensors */}
           <g transform="translate(46, 54)">
             <rect width="142" height="68" rx="3" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="1" />
             <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">MAX30102 &amp; AD8232</text>
             <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Analog ECG + I2C PPG</text>
-            <text x="12" y="52" fill={accentColor} fontSize="7.5" fontFamily="var(--font-mono)">RAW VOLTAGE INGRESS</text>
+            <text x="12" y="52" fill={accentColor} fontSize="7.5" fontFamily="var(--font-mono)">SENSOR INPUTS</text>
           </g>
 
           <line x1="188" y1="88" x2="214" y2="88" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
@@ -703,36 +703,34 @@ const PulseSyncVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
           {/* Processing Card 2: ADC Interrupt */}
           <g transform="translate(216, 54)">
             <rect width="142" height="68" rx="3" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="1" />
-            <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">ADC ISR SAMPLER</text>
-            <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">250 Hz Continuous ISR</text>
-            <text x="12" y="52" fill={accentColor} fontSize="7.5" fontFamily="var(--font-mono)">Δt = 4.0ms DETERMINISTIC</text>
+            <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">ESP32 CONTROLLER</text>
+            <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Reads sensor inputs</text>
+            <text x="12" y="52" fill={accentColor} fontSize="7.5" fontFamily="var(--font-mono)">ESP32</text>
           </g>
 
           <line x1="358" y1="88" x2="384" y2="88" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
 
-          {/* Processing Card 3: Filter & Ring Buffer */}
           <g transform="translate(386, 54)">
             <rect width="142" height="68" rx="3" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="1" />
-            <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">RING BUFFER &amp; FIR</text>
-            <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Moving-Avg Digital Filter</text>
-            <text x="12" y="52" fill="currentColor" fillOpacity="0.4" fontSize="7.5" fontFamily="var(--font-mono)">LOCKLESS CIRCULAR BUFFER</text>
+            <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">ACQUISITION TASK</text>
+            <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Handles sensor readings</text>
+            <text x="12" y="52" fill="currentColor" fillOpacity="0.4" fontSize="7.5" fontFamily="var(--font-mono)">FREERTOS</text>
           </g>
 
           <line x1="528" y1="88" x2="554" y2="88" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
 
-          {/* Processing Card 4: FreeRTOS Queue Push */}
           <g transform="translate(556, 54)">
             <rect width="142" height="68" rx="3" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.2" />
-            <text x="12" y="20" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">xQueueSend()</text>
-            <text x="12" y="36" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)">FreeRTOS FIFO Push</text>
-            <text x="12" y="52" fill="currentColor" fillOpacity="0.5" fontSize="7.5" fontFamily="var(--font-mono)">THREAD-SAFE IPC BRIDGE</text>
+            <text x="12" y="20" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">READINGS</text>
+            <text x="12" y="36" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)">Data for the display</text>
+            <text x="12" y="52" fill="currentColor" fillOpacity="0.5" fontSize="7.5" fontFamily="var(--font-mono)">SENSOR DATA</text>
           </g>
         </g>
 
         {/* INTER-CORE IPC BRIDGE CONNECTOR */}
         <line x1="627" y1="138" x2="627" y2="188" stroke={accentColor} strokeWidth="2" strokeDasharray="4 2" markerEnd="url(#arrow-rtos)" />
         <rect x="557" y="152" width="140" height="22" rx="3" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1" />
-        <text x="627" y="167" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">FREERTOS IPC QUEUE</text>
+        <text x="627" y="167" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">DISPLAY INPUT</text>
 
         {/* LANE B: ESP32 CORE 1 (TELEMETRY & DISPLAY) */}
         <g>
@@ -741,14 +739,14 @@ const PulseSyncVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
           
           {/* Header Tab */}
           <rect x="30" y="194" width="200" height="22" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" />
-          <text x="42" y="209" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">CORE 1 // DISPLAY &amp; TELEMETRY</text>
-          <text x="715" y="209" fill="currentColor" fillOpacity="0.45" fontSize="8" fontFamily="var(--font-mono)" textAnchor="end">ISOLATED FROM ADC JITTER</text>
+          <text x="42" y="209" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">LOCAL DISPLAY</text>
+          <text x="715" y="209" fill="currentColor" fillOpacity="0.45" fontSize="8" fontFamily="var(--font-mono)" textAnchor="end">ILLUSTRATIVE WAVEFORM</text>
 
           {/* Module 1: Oscilloscope ECG Cardiac Spline Trace */}
           <g transform="translate(46, 226)">
             <rect width="325" height="76" rx="3" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="1" />
-            <text x="10" y="15" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" fontWeight="700">SSD1306 OLED BUFFER // ECG TRACE</text>
-            <text x="315" y="15" fill="currentColor" fillOpacity="0.4" fontSize="7" fontFamily="var(--font-mono)" textAnchor="end">128 × 64 PIXEL ROLLING BUFFER</text>
+            <text x="10" y="15" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)" fontWeight="700">OLED // TRACE ILLUSTRATION</text>
+            <text x="315" y="15" fill="currentColor" fillOpacity="0.4" fontSize="7" fontFamily="var(--font-mono)" textAnchor="end">SCHEMATIC</text>
             
             {/* Scope Display Screen */}
             <rect x="8" y="22" width="309" height="46" rx="2" fill="var(--bg-base)" stroke="var(--border-subtle)" strokeWidth="0.8" />
@@ -765,31 +763,29 @@ const PulseSyncVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
 
           <line x1="385" y1="264" x2="373" y2="264" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
 
-          {/* Module 2: Serial Telemetry Stream */}
           <g transform="translate(385, 226)">
             <rect width="155" height="76" rx="3" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="1" />
-            <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">SERIAL &amp; BLUETOOTH</text>
-            <text x="12" y="38" fill="currentColor" fillOpacity="0.55" fontSize="8" fontFamily="var(--font-mono)">115200 Baud UART Stream</text>
-            <text x="12" y="52" fill={accentColor} fontSize="7.5" fontFamily="var(--font-mono)">JITTER-FREE: 0% LOSS</text>
-            <text x="12" y="66" fill="currentColor" fillOpacity="0.4" fontSize="7" fontFamily="var(--font-mono)">STREAM LATENCY: &lt; 2ms</text>
+            <text x="12" y="20" fill="var(--text-primary)" fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">DRAW TRACE</text>
+            <text x="12" y="38" fill="currentColor" fillOpacity="0.55" fontSize="8" fontFamily="var(--font-mono)">Use sensor readings</text>
+            <text x="12" y="52" fill={accentColor} fontSize="7.5" fontFamily="var(--font-mono)">VISUAL OUTPUT</text>
+            <text x="12" y="66" fill="currentColor" fillOpacity="0.4" fontSize="7" fontFamily="var(--font-mono)">LOCAL DISPLAY</text>
           </g>
 
           <line x1="556" y1="264" x2="542" y2="264" stroke={accentColor} strokeWidth="1.5" markerEnd="url(#arrow-rtos)" />
 
-          {/* Module 3: Queue Receiver Dequeue Task */}
           <g transform="translate(556, 226)">
             <rect width="142" height="76" rx="3" fill="var(--bg-base)" stroke={accentColor} strokeWidth="1.2" />
-            <text x="12" y="20" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">xQueueReceive()</text>
-            <text x="12" y="38" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)">Async Sample Dequeue</text>
-            <text x="12" y="52" fill="currentColor" fillOpacity="0.5" fontSize="7.5" fontFamily="var(--font-mono)">ZERO-COPY HANDOFF</text>
-            <text x="12" y="66" fill={accentColor} fontSize="7" fontFamily="var(--font-mono)">NON-BLOCKING WORKER</text>
+            <text x="12" y="20" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="700">DISPLAY TASK</text>
+            <text x="12" y="38" fill="var(--text-primary)" fontSize="8" fontFamily="var(--font-mono)">Receives sensor data</text>
+            <text x="12" y="52" fill="currentColor" fillOpacity="0.5" fontSize="7.5" fontFamily="var(--font-mono)">FREERTOS</text>
+            <text x="12" y="66" fill={accentColor} fontSize="7" fontFamily="var(--font-mono)">PRESENTATION</text>
           </g>
         </g>
 
         {/* Telemetry Footer */}
         <g transform="translate(46, 340)">
-          <text x="0" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">SMP TASK PINNING: xTaskCreatePinnedToCore()</text>
-          <text x="334" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)" textAnchor="middle">CORE 0: SAMPLING ISR // CORE 1: DISPLAY &amp; COMM</text>
+          <text x="0" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">SOURCE // PROJECT NOTES</text>
+          <text x="334" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)" textAnchor="middle">SAMPLING AND DISPLAY TASKS</text>
           <text x="669" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)" textAnchor="end">SENSOR TELEMETRY PROTOTYPE</text>
         </g>
       </svg>
@@ -798,7 +794,7 @@ const PulseSyncVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
 };
 
 /* ==========================================================================
-   6. EngiNexus: 15-Model Relational Campus Ontology & Matchmaking Graph
+   6. EngiNexus: Academic Resource Schema
    ========================================================================== */
 const EnginexusVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => {
   return (
@@ -807,7 +803,7 @@ const EnginexusVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
         viewBox="0 0 760 360"
         className="atlas-svg"
         role="img"
-        aria-label="EngiNexus 15-model relational database campus ontology diagram"
+        aria-label="EngiNexus campus data relationships in Prisma and SQLite"
       >
         <defs>
           <marker id="arrow-rel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -815,12 +811,11 @@ const EnginexusVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
           </marker>
         </defs>
 
-        {/* Central Core: Prisma 15-Model Relational Core */}
         <g transform="translate(380, 170)">
           <rect x="-110" y="-35" width="220" height="70" rx="4" fill="var(--bg-base)" stroke={accentColor} strokeWidth="2" />
           <text y="-14" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700" textAnchor="middle">PRISMA RELATIONAL CORE</text>
-          <text y="4" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">15-MODEL POSTGRESQL SCHEMA</text>
-          <text y="20" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">COMPOSITE JUNCTION INDEXES</text>
+          <text y="4" fill={accentColor} fontSize="9" fontFamily="var(--font-mono)" fontWeight="600" textAnchor="middle">SQLITE DATABASE</text>
+          <text y="20" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)" textAnchor="middle">STUDENTS, PROJECTS AND RESOURCES</text>
         </g>
 
         {/* Satellite Node 1: Students & Skills (Top Left) */}
@@ -837,8 +832,8 @@ const EnginexusVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
         <g transform="translate(520, 45)">
           <rect width="180" height="60" rx="3" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1" />
           <text x="12" y="20" fill="var(--text-primary)" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="700">RESEARCH_PROJECTS</text>
-          <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">SIH Hackathon Teams</text>
-          <text x="12" y="48" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">Required Capability Vectors</text>
+          <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Student project teams</text>
+          <text x="12" y="48" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">Project skill requirements</text>
         </g>
 
         {/* Satellite Node 3: Laboratories (Bottom Left) */}
@@ -847,7 +842,7 @@ const EnginexusVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
           <rect width="180" height="60" rx="3" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1" />
           <text x="12" y="20" fill="var(--text-primary)" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="700">LAB_FACILITIES</text>
           <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Department Testing Labs</text>
-          <text x="12" y="48" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">Access Schedules & Hours</text>
+          <text x="12" y="48" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">Capacity and utilization</text>
         </g>
 
         {/* Satellite Node 4: Equipment & Inventory (Bottom Right) */}
@@ -856,13 +851,13 @@ const EnginexusVisual: React.FC<{ accentColor: string }> = ({ accentColor }) => 
           <rect width="180" height="60" rx="3" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1" />
           <text x="12" y="20" fill="var(--text-primary)" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="700">EQUIPMENT_INVENTORY</text>
           <text x="12" y="36" fill="currentColor" fillOpacity="0.5" fontSize="8" fontFamily="var(--font-mono)">Specialized Hardware Rigs</text>
-          <text x="12" y="48" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">Calibration & Booking Logs</text>
+          <text x="12" y="48" fill={accentColor} fontSize="8" fontFamily="var(--font-mono)">Availability and location</text>
         </g>
 
         {/* Telemetry Footer */}
         <g transform="translate(50, 335)">
-          <text x="0" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">ONTOLOGY COVERAGE: 15 RELATIONAL PRISMA MODELS</text>
-          <text x="350" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">MATCHMAKING ALGORITHM: COMPOSITE UNIQUE KEYS</text>
+          <text x="0" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">PRISMA RELATIONS // CAMPUS RESOURCES</text>
+          <text x="350" y="0" fill="var(--text-muted)" fontSize="8.5" fontFamily="var(--font-mono)">TEAM FORMATION // SKILL COVERAGE</text>
         </g>
       </svg>
     </div>

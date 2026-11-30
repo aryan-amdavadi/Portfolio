@@ -23,7 +23,7 @@ export function useDeviceTier(): DeviceTier {
       const cores = navigator.hardwareConcurrency || 2;
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const memory = (navigator as any).deviceMemory || 2; // in GB
-      const isMobile = window.matchMedia('(max-width: 768px)').matches || /Mobi|Android/i.test(navigator.userAgent);
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
       if (cores <= 2 || memory <= 2) {
         return 1; // Low-end device

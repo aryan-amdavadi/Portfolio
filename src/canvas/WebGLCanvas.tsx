@@ -21,7 +21,12 @@ export default function WebGLCanvas() {
     
     if (!canvasRef.current) return;
 
-    directorRef.current = new SceneDirector(canvasRef.current, tier);
+    try {
+      directorRef.current = new SceneDirector(canvasRef.current, tier);
+    } catch {
+      experienceStore.setWebglReady();
+      return;
+    }
     directorRef.current.start();
     
     // Mark WebGL as initialized in the global experience store

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore, type ReactNode } from 'react';
 
-const query = '(max-width: 768px)';
+const query = '(max-width: 768px), (max-width: 960px) and (max-height: 540px) and (pointer: coarse)';
 function subscribe(fn: () => void) {
   const media = matchMedia(query);
   media.addEventListener('change', fn);

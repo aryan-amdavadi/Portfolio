@@ -11,8 +11,12 @@ const links = [
 ];
 
 export function MobileNavigation() {
+  const route = usePathname();
+  return <NavigationBar key={route} path={route} />;
+}
+
+function NavigationBar({ path }: { path: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const path = usePathname();
   const [current, setCurrent] = useState(path);
   function open() {
     const sections = Array.from(document.querySelectorAll('main section[id]'));

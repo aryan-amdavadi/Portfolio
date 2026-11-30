@@ -1,27 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useTheme } from '@/hooks/useTheme';
 import dynamic from 'next/dynamic';
 
 const GhostFibers = dynamic(() => import('./GhostFibers'), { ssr: false });
 
 export const GhostFibersBackground = () => {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-
-  useEffect(() => {
-    const handleThemeChange = (e: CustomEvent) => {
-      setTheme(e.detail.theme);
-    };
-
-    if (document.documentElement.getAttribute('data-theme') === 'light') {
-      setTheme('light');
-    }
-
-    window.addEventListener('themechange', handleThemeChange as EventListener);
-    return () => window.removeEventListener('themechange', handleThemeChange as EventListener);
-  }, []);
-
-  const isLight = theme === 'light';
+  const isLight = useTheme() === 'light';
 
   return (
     <div style={{ position: 'fixed', left: 0, top: 0, width: '100vw', height: '100vh', zIndex: -10, pointerEvents: 'none' }}>

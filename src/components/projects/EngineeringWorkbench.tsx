@@ -52,7 +52,6 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [highlightedDecisionId, setHighlightedDecisionId] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   const uniqueId = useId();
   const linkCursor = useCursorHandlers('link');
@@ -60,9 +59,6 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const nodes = useMemo(() => workbenchData?.nodes || [], [workbenchData]);
   const edges = useMemo(() => workbenchData?.edges || [], [workbenchData]);
@@ -1113,7 +1109,7 @@ export const EngineeringWorkbench: React.FC<EngineeringWorkbenchProps> = ({
     </div>
   );
 
-  if (isFullscreen && mounted && typeof document !== 'undefined') {
+  if (isFullscreen && typeof document !== 'undefined') {
     return createPortal(workbenchContent, document.body);
   }
 

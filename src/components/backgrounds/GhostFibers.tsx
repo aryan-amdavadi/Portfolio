@@ -220,12 +220,17 @@ const GhostFibers: React.FC<GhostFibersProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const renderer = new Renderer({
+    let renderer: Renderer;
+    try {
+      renderer = new Renderer({
       webgl: 2,
       alpha: false,
       antialias: false,
       dpr: Math.min(Math.max(dpr, 0.5), 2)
-    });
+      });
+    } catch {
+      return;
+    }
     const gl = renderer.gl;
     if (!gl) return;
     const canvas = gl.canvas;

@@ -157,7 +157,7 @@ export const ProjectShowcase: React.FC = () => {
         </aside>
 
         {/* Right Column: Active Project Main Stage */}
-        <main
+        <div
           className="atlas-main-stage"
           role="tabpanel"
           id={`atlas-panel-${activeProject.id}`}
@@ -311,7 +311,7 @@ export const ProjectShowcase: React.FC = () => {
               </a>
             )}
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

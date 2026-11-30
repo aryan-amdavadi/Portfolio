@@ -1,32 +1,13 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
+import { useTheme } from '@/hooks/useTheme';
 import { EngineState } from '../../canvas/engine/EngineState';
 import { useCursorHandlers } from '@/hooks/useCursorState';
 
 export const ThemeToggle: React.FC = () => {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    let initialTheme: 'dark' | 'light' = 'dark';
-    try {
-      const savedTheme = localStorage.getItem('theme-preference');
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        initialTheme = savedTheme;
-      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        initialTheme = 'light';
-      }
-    } catch {
-      // Ignore localStorage availability issues
-    }
-
-    setTheme(initialTheme);
-    document.documentElement.setAttribute('data-theme', initialTheme);
-    EngineState.theme = initialTheme;
-    window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: initialTheme } }));
-  }, []);
+  const theme = useTheme();
+  useEffect(() => { EngineState.theme = theme; }, [theme]);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
@@ -41,7 +22,6 @@ export const ThemeToggle: React.FC = () => {
     }
 
     EngineState.theme = nextTheme;
-    setTheme(nextTheme);
     window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: nextTheme } }));
 
     window.setTimeout(() => {
@@ -49,7 +29,7 @@ export const ThemeToggle: React.FC = () => {
     }, 350);
   };
 
-  const isLight = mounted && theme === 'light';
+  const isLight = theme === 'light';
 
   return (
     <button

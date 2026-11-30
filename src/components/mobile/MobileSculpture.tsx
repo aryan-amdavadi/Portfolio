@@ -30,9 +30,12 @@ export function MobileSculpture() {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let range = 1;
+    let lastProgress = -1;
     function draw() {
       frame = 0;
       const p = motion.matches ? 0 : Math.max(0, Math.min(1, window.scrollY / range));
+      if (lastProgress === p) return;
+      lastProgress = p;
       const x = 50 + 24 * Math.cos(p * 2 * Math.PI);
       const y = 37 + 22 * Math.sin(p * Math.PI);
       sphere.current?.style.setProperty('left', x + '%');

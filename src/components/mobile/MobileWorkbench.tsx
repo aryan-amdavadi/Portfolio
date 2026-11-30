@@ -20,7 +20,7 @@ export function MobileWorkbench({ project }: { project: Project }) {
   }
 
   return <section className="folio-bench" aria-label={project.title + ' engineering workbench'}>
-    <small>Engineering workbench</small><h3>{data.systemTitle}</h3>
+    <small>{project.title} / Engineering workbench</small><h3>{data.systemTitle}</h3>
     <p>{data.subsystem}</p>
     <div className="folio-topology">
       <svg width="48" height={nodes.length * 72} aria-hidden="true">
