@@ -1,3 +1,7 @@
+import { Presentation } from '../mobile/Presentation';
+import { MobileNavigation } from '../mobile/MobileNavigation';
+import { GhostFibersBackground } from '../backgrounds/GhostFibersBackground';
+import { ExperienceBootstrap } from './ExperienceBootstrap';
 import React from 'react';
 import { Navigation } from './Navigation';
 import { CustomCursor } from '../cursor/CustomCursor';
@@ -13,9 +17,10 @@ export const Shell: React.FC<ShellProps> = ({ children }) => {
       <a href="#main-content" className="sr-only focus:not-sr-only">
         Skip to content
       </a>
-      <CustomCursor />
-      <ScrollOrchestrator />
-      <Navigation />
+      <Presentation mobile={<MobileNavigation />} desktop={<>
+        <GhostFibersBackground /><ExperienceBootstrap />
+        <CustomCursor /><ScrollOrchestrator /><Navigation />
+      </>} />
 
       <div id="main-content">
         {children}
