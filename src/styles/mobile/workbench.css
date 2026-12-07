@@ -1,0 +1,518 @@
+/* ==========================================================================
+   ATELIER MOBILE ENGINEERING WORKBENCH
+   Interactive 3-Mode Technical Exploration Environment
+   ========================================================================== */
+
+.at-wb {
+  --wb-accent: var(--p-accent, var(--at-accent));
+  display: grid;
+  gap: 0.9rem;
+  padding: var(--at-card-pad);
+  background: var(--at-surface);
+  border: 1px solid var(--at-border-strong);
+  border-radius: 2px;
+  box-shadow: var(--at-shadow-plate);
+  min-width: 0;
+}
+
+.at-wb-header {
+  display: grid;
+  gap: 0.55rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--at-border);
+}
+
+.at-wb-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.at-wb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--at-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wb-accent);
+  font-weight: 600;
+}
+
+.at-wb-telemetry {
+  font-family: var(--at-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--at-ink-3);
+}
+
+.atelier-main .at-wb-title {
+  font-family: var(--at-font-display);
+  font-size: clamp(1.65rem, 6.8vw, 2.15rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--at-ink-1);
+}
+
+.at-wb-sub {
+  font-family: var(--at-font-sans);
+  font-size: 0.875rem;
+  color: var(--at-ink-2);
+}
+
+.at-wb-scope {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--wb-accent) 40%, var(--at-border));
+  border-left: 3px solid var(--wb-accent);
+  background: color-mix(in srgb, var(--wb-accent) 7%, var(--at-surface-recessed));
+  border-radius: 2px;
+  font-family: var(--at-font-sans);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--at-ink-2);
+}
+
+/* Segmented Lens Tabs */
+.at-wb-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border: 1px solid var(--at-border);
+  background: var(--at-surface-recessed);
+  border-radius: 2px;
+}
+
+.at-wb-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  min-height: 46px;
+  padding: 0.35rem 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--at-ink-2);
+  font-family: var(--at-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--at-dur-micro) ease,
+    border-color var(--at-dur-micro) ease,
+    color var(--at-dur-micro) ease;
+}
+
+.at-wb-tab[aria-selected="true"] {
+  background: var(--at-surface);
+  border-color: var(--wb-accent);
+  color: var(--at-ink-1);
+  font-weight: 600;
+}
+
+.at-wb-tab-num {
+  font-size: 0.58rem;
+  color: var(--wb-accent);
+}
+
+/* ==========================================================================
+   MODE 01: DIRECTED TOPOLOGY CANVAS (VERTICAL BLUEPRINT)
+   ========================================================================== */
+
+.at-wb-stage {
+  padding: 0.75rem 0.7rem;
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+}
+
+.at-wb-stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--at-border);
+}
+
+.at-wb-topology {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+}
+
+.at-wb-rail-svg {
+  display: block;
+  width: 56px;
+  overflow: visible;
+}
+
+.at-wb-edge-base {
+  fill: none;
+  stroke: var(--at-border-strong);
+  stroke-width: 1.25;
+  transition: stroke var(--at-dur-micro) ease, opacity var(--at-dur-micro) ease;
+}
+
+.at-wb-edge-base[data-dimmed="true"] {
+  opacity: 0.28;
+}
+
+.at-wb-edge-active {
+  fill: none;
+  stroke: var(--wb-accent);
+  stroke-width: 2.25;
+}
+
+.at-wb-nodes {
+  display: grid;
+  grid-auto-rows: 92px;
+  row-gap: 10px;
+}
+
+.at-wb-node-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 92px;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  background: var(--at-surface);
+  border: 1px solid var(--at-border-strong);
+  border-radius: 2px;
+  color: var(--at-ink-1);
+  cursor: pointer;
+  min-width: 0;
+  transition:
+    border-color var(--at-dur-micro) ease,
+    background-color var(--at-dur-micro) ease,
+    opacity var(--at-dur-micro) ease,
+    transform var(--at-dur-micro) var(--at-ease-snap);
+}
+
+.at-wb-node-btn:active {
+  transform: scale(0.99);
+}
+
+.at-wb-node-btn[data-connected="true"] {
+  border-color: color-mix(in srgb, var(--wb-accent) 45%, var(--at-border-strong));
+}
+
+.at-wb-node-btn[data-dimmed="true"] {
+  opacity: 0.52;
+}
+
+.at-wb-node-btn[aria-pressed="true"] {
+  border-color: var(--wb-accent);
+  border-width: 1.5px;
+  background: color-mix(in srgb, var(--wb-accent) 10%, var(--at-surface-elevated));
+  opacity: 1;
+}
+
+.at-wb-node-port {
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--at-surface);
+  border: 1.5px solid var(--at-border-strong);
+  transform: translateY(-50%);
+}
+
+.at-wb-node-btn[aria-pressed="true"] .at-wb-node-port,
+.at-wb-node-btn[data-connected="true"] .at-wb-node-port {
+  border-color: var(--wb-accent);
+  background: var(--wb-accent);
+}
+
+.at-wb-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.at-wb-node-cat {
+  font-family: var(--at-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wb-accent);
+  font-weight: 600;
+}
+
+.at-wb-node-index {
+  font-family: var(--at-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--at-ink-3);
+}
+
+.at-wb-node-title {
+  font-family: var(--at-font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--at-ink-1);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.at-wb-node-tech {
+  font-family: var(--at-font-mono);
+  font-size: 0.66rem;
+  color: var(--at-ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Workbench Pager & Disclosure Controls */
+.at-wb-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.at-wb-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--at-border-strong);
+  border-radius: 2px;
+  background: var(--at-surface);
+  color: var(--at-ink-1);
+  font-family: var(--at-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.at-wb-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.at-wb-disclose-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--at-border-strong);
+  border-radius: 2px;
+  background: var(--at-surface-recessed);
+  color: var(--at-ink-1);
+  font-family: var(--at-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Integrated Selected Node Telemetry Panel */
+.at-wb-inspector {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.9rem;
+  border: 1px solid var(--at-border-strong);
+  border-top: 2px solid var(--wb-accent);
+  border-radius: 2px;
+  background: var(--at-surface-elevated);
+}
+
+.at-wb-inspector-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.atelier-main .at-wb-inspector-title {
+  font-family: var(--at-font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--at-ink-1);
+  line-height: 1.25;
+}
+
+.at-wb-channels {
+  display: grid;
+  gap: 0.45rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--at-border);
+}
+
+.at-wb-channel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+  background: var(--at-surface);
+  color: var(--at-ink-1);
+  text-align: left;
+  cursor: pointer;
+}
+
+.at-wb-channel-btn:hover {
+  border-color: var(--wb-accent);
+  background: var(--at-accent-tint);
+}
+
+.at-wb-channel-dir {
+  font-family: var(--at-font-mono);
+  font-size: 0.64rem;
+  color: var(--wb-accent);
+  flex-shrink: 0;
+}
+
+.at-wb-channel-peer {
+  font-family: var(--at-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--at-ink-1);
+}
+
+.at-wb-channel-label {
+  font-family: var(--at-font-mono);
+  font-size: 0.64rem;
+  color: var(--at-ink-3);
+  text-align: right;
+}
+
+/* ==========================================================================
+   MODE 02: EXECUTION FLOW WALKTHROUGH
+   ========================================================================== */
+
+.at-wb-flow {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.at-wb-flow-nodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.at-wb-flow-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+  background: var(--at-surface-recessed);
+  font-family: var(--at-font-mono);
+  font-size: 0.65rem;
+  color: var(--at-ink-3);
+}
+
+.at-wb-flow-chip[data-active="true"] {
+  border-color: var(--wb-accent);
+  background: color-mix(in srgb, var(--wb-accent) 12%, var(--at-surface));
+  color: var(--at-ink-1);
+  font-weight: 600;
+}
+
+.at-wb-flow-scrubber {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.at-wb-scrub-pill {
+  min-height: 44px;
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+  background: var(--at-surface);
+  color: var(--at-ink-2);
+  font-family: var(--at-font-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+}
+
+.at-wb-scrub-pill[aria-pressed="true"] {
+  border-color: var(--wb-accent);
+  background: var(--wb-accent);
+  color: var(--at-accent-contrast);
+  font-weight: 600;
+}
+
+.at-wb-contract-grid {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.at-wb-contract-box {
+  display: grid;
+  gap: 0.22rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+  background: var(--at-surface-recessed);
+}
+
+.at-wb-contract-box--out {
+  border-left: 2px solid var(--wb-accent);
+  background: color-mix(in srgb, var(--wb-accent) 6%, var(--at-surface));
+}
+
+/* ==========================================================================
+   MODE 03: CONSTRAINTS & ARCHITECTURAL DECISIONS
+   ========================================================================== */
+
+.at-wb-decisions {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.at-wb-constraint-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem;
+  border: 1px solid var(--at-border-strong);
+  border-left: 3px solid var(--wb-accent);
+  background: var(--at-surface-recessed);
+  border-radius: 2px;
+}
+
+.at-wb-decision-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.85rem;
+  border: 1px solid var(--at-border);
+  background: var(--at-surface-elevated);
+  border-radius: 2px;
+}
+
+.at-wb-decision-row {
+  display: grid;
+  gap: 0.15rem;
+}
