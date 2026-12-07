@@ -1,4 +1,4 @@
-@import '../styles/mobile.css';@import '../styles/tokens.css';
+@import '../styles/tokens.css';
 @import '../styles/typography.css';
 @import '../styles/layout.css';
 @import '../styles/motion.css';
@@ -11,6 +11,7 @@
 @import '../styles/components/toolset.css';
 @import '../styles/components/about.css';
 @import '../styles/components/code.css';
+@import '../styles/mobile.css';
 
 /* CSS Reset */
 *, *::before, *::after {

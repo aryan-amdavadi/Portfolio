@@ -1,0 +1,89 @@
+/* ==========================================================================
+   ATELIER MOBILE DESIGN SYSTEM — LAYOUT PRIMITIVES & MOTION SAFETY
+   ========================================================================== */
+
+.at-section {
+  position: relative;
+  padding-block: var(--at-section-gap);
+  border-top: 1px solid var(--at-border);
+}
+
+.at-section--flush {
+  border-top: 0;
+}
+
+.at-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.at-stack-lg {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.at-split-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 520px) {
+  .at-split-asymmetric {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+}
+
+.at-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--at-border);
+  border-bottom: 1px solid var(--at-border);
+}
+
+.at-spec-item {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.at-spec-term {
+  font-family: var(--at-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--at-ink-3);
+}
+
+.at-spec-val {
+  font-family: var(--at-font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--at-ink-1);
+  line-height: 1.35;
+}
+
+.at-status-pip {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--at-accent);
+  flex-shrink: 0;
+}
+
+/* Reduced Motion Guard */
+@media (prefers-reduced-motion: reduce) {
+  :is(.atelier-header, .atelier-menu, .atelier-main) *,
+  :is(.atelier-header, .atelier-menu, .atelier-main) *::before,
+  :is(.atelier-header, .atelier-menu, .atelier-main) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

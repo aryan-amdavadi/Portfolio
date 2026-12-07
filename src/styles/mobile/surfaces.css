@@ -1,0 +1,343 @@
+/* ==========================================================================
+   ATELIER MOBILE DESIGN SYSTEM — SURFACES, TYPOGRAPHY & CONTROLS
+   Image-free UI strictly enforced via CSS background shorthand and inline SVG.
+   ========================================================================== */
+
+.atelier-main {
+  position: relative;
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 0 var(--at-safe-right) var(--at-safe-bottom) var(--at-safe-left);
+  font-family: var(--at-font-sans);
+  font-size: var(--at-body);
+  line-height: 1.65;
+  color: var(--at-ink-1);
+  overflow-wrap: anywhere;
+}
+
+.atelier-main :is(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+}
+
+.atelier-main :is(h1, h2, h3) {
+  font-family: var(--at-font-display);
+  font-weight: 400;
+  color: var(--at-ink-1);
+  text-wrap: balance;
+}
+
+.atelier-main h1 {
+  font-size: var(--at-display-hero);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.atelier-main h2 {
+  font-size: var(--at-display-section);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.atelier-main h3 {
+  font-size: var(--at-display-feature);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+}
+
+.atelier-main h4 {
+  font-family: var(--at-font-sans);
+  font-size: var(--at-heading-sub);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--at-ink-1);
+}
+
+.atelier-lead {
+  font-size: var(--at-body-lead);
+  line-height: 1.62;
+  color: var(--at-ink-2);
+  max-width: 46ch;
+}
+
+.atelier-prose {
+  font-size: var(--at-body);
+  line-height: 1.68;
+  color: var(--at-ink-2);
+  max-width: 54ch;
+}
+
+.atelier-mono {
+  font-family: var(--at-font-mono);
+  font-size: var(--at-mono-sm);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-micro {
+  font-family: var(--at-font-mono);
+  font-size: var(--at-mono-xs);
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--at-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus Ring */
+:is(.atelier-header, .atelier-menu, .atelier-main) :focus-visible {
+  outline: 2px solid var(--at-accent);
+  outline-offset: 3px;
+}
+
+/* Surfaces & Architectural Plates */
+.at-plate {
+  position: relative;
+  background: var(--at-surface);
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+  padding: var(--at-card-pad);
+  box-shadow: var(--at-shadow-subtle);
+}
+
+.at-plate-elevated {
+  position: relative;
+  background: var(--at-surface-elevated);
+  border: 1px solid var(--at-border-strong);
+  border-radius: 2px;
+  padding: var(--at-card-pad);
+  box-shadow: var(--at-shadow-plate);
+}
+
+.at-plate-recessed {
+  position: relative;
+  background: var(--at-surface-recessed);
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+  padding: var(--at-card-pad);
+}
+
+/* Subtle Drafting Grid Texture via CSS `background:` shorthand */
+.at-grid-field {
+  background:
+    linear-gradient(to right, var(--at-grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(to bottom, var(--at-grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--at-surface-recessed);
+}
+
+/* Technical Corner Registration Crosshairs */
+.at-corners {
+  position: relative;
+}
+
+.at-corners::before,
+.at-corners::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: var(--at-border-strong);
+  border-style: solid;
+}
+
+.at-corners::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.at-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+/* Architectural Dividers */
+.at-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--at-border);
+  border: 0;
+  margin: 0;
+}
+
+.at-rule-accent {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--at-accent);
+}
+
+/* Chapter Header Bar */
+.at-chapter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--at-border);
+  margin-bottom: 1.25rem;
+}
+
+.at-chapter-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.at-chapter-num {
+  font-family: var(--at-font-mono);
+  font-size: var(--at-mono-xs);
+  letter-spacing: 0.14em;
+  color: var(--at-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.at-chapter-tick {
+  width: 1rem;
+  height: 1px;
+  background: var(--at-border-strong);
+  flex-shrink: 0;
+}
+
+.at-chapter-label {
+  font-family: var(--at-font-mono);
+  font-size: var(--at-mono-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--at-ink-3);
+}
+
+.at-chapter-meta {
+  font-family: var(--at-font-mono);
+  font-size: var(--at-mono-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--at-ink-3);
+  text-align: right;
+}
+
+/* Technical Badges & Chips */
+.at-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--at-border);
+  background: var(--at-surface);
+  border-radius: 2px;
+  font-family: var(--at-font-mono);
+  font-size: var(--at-mono-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--at-ink-2);
+}
+
+.at-badge-accent {
+  border-color: color-mix(in srgb, var(--at-accent) 38%, transparent);
+  background: var(--at-accent-tint);
+  color: var(--at-accent);
+}
+
+.at-stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.at-tech-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--at-border);
+  background: var(--at-surface-recessed);
+  border-radius: 2px;
+  font-family: var(--at-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--at-ink-2);
+}
+
+/* Tactile Interactive Controls (44px+ minimum touch target) */
+.at-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  min-height: 44px;
+  padding: 0.65rem 1.05rem;
+  border-radius: 2px;
+  font-family: var(--at-font-mono);
+  font-size: var(--at-mono-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--at-dur-micro) var(--at-ease-snap),
+    background-color var(--at-dur-micro) var(--at-ease-atelier),
+    border-color var(--at-dur-micro) var(--at-ease-atelier),
+    color var(--at-dur-micro) var(--at-ease-atelier);
+}
+
+.at-btn:active {
+  transform: scale(0.985);
+}
+
+.at-btn-primary {
+  background: var(--at-ink-1);
+  color: var(--at-canvas);
+  border: 1px solid var(--at-ink-1);
+}
+
+.at-btn-primary:hover {
+  background: var(--at-accent);
+  border-color: var(--at-accent);
+  color: var(--at-accent-contrast);
+}
+
+.at-btn-ghost {
+  background: transparent;
+  color: var(--at-ink-1);
+  border: 1px solid var(--at-border-strong);
+}
+
+.at-btn-ghost:hover {
+  border-color: var(--at-accent);
+  background: var(--at-accent-tint);
+}
+
+.at-btn-accent {
+  background: var(--at-accent-tint);
+  color: var(--at-accent);
+  border: 1px solid color-mix(in srgb, var(--at-accent) 45%, transparent);
+}
+
+.at-link-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-family: var(--at-font-mono);
+  font-size: var(--at-mono-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--at-ink-1);
+  text-decoration: none;
+  border-bottom: 1px solid var(--at-border-strong);
+  padding-block: 0.25rem;
+  transition: color var(--at-dur-micro) ease, border-color var(--at-dur-micro) ease;
+}
+
+.at-link-inline:hover {
+  color: var(--at-accent);
+  border-bottom-color: var(--at-accent);
+}
