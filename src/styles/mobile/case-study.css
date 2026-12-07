@@ -1,0 +1,285 @@
+/* ==========================================================================
+   ATELIER MOBILE CASE STUDIES & PROJECT ARCHIVE
+   ========================================================================== */
+
+/* Case Study Breadcrumb & Hero */
+.at-cs-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.15rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--at-border);
+}
+
+.at-cs-hero {
+  display: grid;
+  gap: 1.15rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2.25rem;
+}
+
+.at-cs-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.atelier-main .at-cs-title {
+  font-family: var(--at-font-display);
+  font-size: clamp(2.9rem, 13.5vw, 4.65rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: var(--at-ink-1);
+}
+
+.at-cs-title-dot {
+  color: var(--p-accent, var(--at-accent));
+}
+
+.at-cs-thesis {
+  font-size: var(--at-body-lead);
+  line-height: 1.6;
+  color: var(--at-ink-2);
+  max-width: 48ch;
+}
+
+/* Pull-Quote Constraint Block */
+.at-cs-pull {
+  padding: 0.95rem 1.05rem;
+  border-left: 3px solid var(--p-accent, var(--at-accent));
+  background: color-mix(in srgb, var(--p-accent, var(--at-accent)) 6%, var(--at-surface));
+  font-family: var(--at-font-display);
+  font-size: clamp(1.45rem, 6.2vw, 1.95rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--at-ink-1);
+}
+
+/* Implementation Stepped Modules */
+.at-cs-pipeline {
+  display: grid;
+  border-top: 1px solid var(--at-border);
+}
+
+.at-cs-step-item {
+  border-bottom: 1px solid var(--at-border);
+}
+
+.at-cs-step-trigger {
+  width: 100%;
+  min-height: 54px;
+  padding: 0.8rem 0.25rem;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--at-ink-1);
+  cursor: pointer;
+}
+
+.at-cs-step-trigger[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--p-accent, var(--at-accent)) 7%, transparent);
+}
+
+.at-cs-step-num {
+  font-family: var(--at-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--p-accent, var(--at-accent));
+  font-weight: 600;
+}
+
+.at-cs-step-title-col {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.at-cs-step-title {
+  font-family: var(--at-font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--at-ink-1);
+}
+
+.at-cs-step-phase {
+  font-family: var(--at-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--at-ink-3);
+}
+
+.at-cs-step-body {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 0.5rem 1.05rem 3.25rem;
+}
+
+.at-cs-io-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.at-cs-io-row {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+  background: var(--at-surface);
+}
+
+/* Challenge & Decisions */
+.at-cs-challenge-plate {
+  display: grid;
+  gap: 0.65rem;
+  padding: var(--at-card-pad);
+  border: 1px solid var(--at-border-strong);
+  border-left: 3px solid var(--p-accent, var(--at-accent));
+  border-radius: 2px;
+}
+
+.at-cs-decisions-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.at-cs-decision-plate {
+  display: grid;
+  gap: 0.55rem;
+  padding: var(--at-card-pad);
+  border: 1px solid var(--at-border);
+  background: var(--at-surface-elevated);
+  border-radius: 2px;
+}
+
+.atelier-main .at-cs-decision-heading {
+  font-family: var(--at-font-display);
+  font-size: 1.5rem;
+  line-height: 1.05;
+  color: var(--at-ink-1);
+}
+
+/* Prev / Next Case Study Spread */
+.at-cs-neighbors {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--at-border-strong);
+}
+
+.at-cs-neighbor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.at-cs-neighbor-card {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem;
+  border: 1px solid var(--at-border-strong);
+  border-radius: 2px;
+  background: var(--at-surface);
+  text-decoration: none;
+  color: var(--at-ink-1);
+  min-height: 74px;
+  transition: border-color var(--at-dur-micro) ease, background-color var(--at-dur-micro) ease;
+}
+
+.at-cs-neighbor-card:hover {
+  border-color: var(--at-accent);
+  background: var(--at-accent-tint);
+}
+
+.at-cs-neighbor-card--next {
+  text-align: right;
+}
+
+.at-cs-neighbor-title {
+  font-family: var(--at-font-display);
+  font-size: 1.35rem;
+  line-height: 1.05;
+  color: var(--at-ink-1);
+}
+
+/* ==========================================================================
+   PROJECT ARCHIVE (/projects)
+   ========================================================================== */
+
+.at-archive-hero {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.75rem;
+}
+
+.at-archive-hero h1 em {
+  color: var(--at-accent);
+  font-style: italic;
+}
+
+.at-archive-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.at-filter-btn {
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--at-border-strong);
+  border-radius: 2px;
+  background: var(--at-surface);
+  color: var(--at-ink-2);
+  font-family: var(--at-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.at-filter-btn[aria-pressed="true"] {
+  border-color: var(--at-accent);
+  background: var(--at-accent);
+  color: var(--at-accent-contrast);
+  font-weight: 600;
+}
+
+.at-archive-list {
+  display: grid;
+  border-top: 1px solid var(--at-border);
+}
+
+.at-archive-entry {
+  display: grid;
+  gap: 0.9rem;
+  padding-block: 1.85rem;
+  border-bottom: 1px solid var(--at-border);
+}
+
+.at-archive-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.at-archive-title-link {
+  text-decoration: none;
+  color: var(--at-ink-1);
+}
+
+.atelier-main .at-archive-title {
+  font-family: var(--at-font-display);
+  font-size: clamp(2.1rem, 9vw, 3rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}

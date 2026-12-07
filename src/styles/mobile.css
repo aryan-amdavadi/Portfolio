@@ -1,7 +1,7 @@
 /* ==========================================================================
-   ATELIER MOBILE ENTRYPOINT
-   Imports modular mobile design system + temporary legacy fallback until
-   Phases 2-5 complete component replacement.
+   ATELIER MOBILE DESIGN SYSTEM ENTRYPOINT
+   All mobile styles are scoped to mobile media queries and .atelier-* / .at-*
+   classes, leaving the desktop experience completely untouched.
    ========================================================================== */
 
 @import './mobile/tokens.css';
@@ -11,79 +11,4 @@
 @import './mobile/sections.css';
 @import './mobile/showcase.css';
 @import './mobile/workbench.css';
-
-/* Legacy .folio compatibility rules (removed once Phases 2-5 migrate views) */
-.folio, .folio-header { --font-mono: ui-monospace, monospace; --font-sans: system-ui, sans-serif; }
-.folio-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: .5rem; padding: calc(.375rem + env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) .375rem max(1.25rem, env(safe-area-inset-left)); background: var(--bg-base); border-bottom: 1px solid var(--folio-rule); }
-.folio-header button, .folio button { font: inherit; color: inherit; cursor: pointer; background: transparent; border: 1px solid var(--folio-rule); }
-.folio-header button, .folio-header a, .folio button, .folio a, .folio summary { min-height: 44px; }
-.folio-header button { padding: 0 .8rem; border-radius: 0; }
-.folio-header .theme-toggle-btn { width: 44px; height: 44px; }
-.folio-brand { margin-right: auto; display: inline-flex; align-items: center; font-family: Georgia, serif; font-size: 1.3rem; }
-.folio-brand span { color: var(--folio-ink); }
-.folio-menu { color: var(--text-primary); background: var(--bg-base); border: 1px solid var(--folio-rule); padding: 1.5rem; width: min(88vw, 28rem); max-height: 88dvh; }
-.folio-menu::backdrop { background: rgb(10 19 29 / .7); }
-.folio-menu nav { margin-top: 1rem; }
-.folio-menu a { display: block; padding: .65rem 0; border-bottom: 1px solid var(--folio-rule); font: 1.6rem Georgia, serif; }
-.folio-menu a[aria-current] { color: var(--folio-ink); text-decoration: underline; }
-:is(.folio-header, .folio) :focus-visible { outline: 3px solid var(--folio-ink); outline-offset: 2px; }
-.folio-scene { position: fixed; inset: 0; z-index: -1; pointer-events: none; color: var(--folio-ink); }
-.folio-scene svg { position: absolute; left: 74%; top: 37%; width: min(48vw, 16rem); transform: translate(-50%, -50%); opacity: .34; }
-.folio { position: relative; max-width: 44rem; margin-inline: auto; padding: 0 max(1.25rem, env(safe-area-inset-right)) max(3rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); font: 1rem/1.55 var(--font-sans); color: var(--text-primary); overflow-wrap: anywhere; }
-.folio :is(h1,h2,h3,p) { margin: 0; }
-.folio :is(h1,h2,h3) { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.045em; text-wrap: balance; }
-.folio h1 { font-size: clamp(3.6rem, 13vw, 6.3rem); line-height: .98; }
-.folio h2 { font-size: clamp(2.25rem, 8vw, 3.75rem); line-height: 1.07; }
-.folio h3 { font-size: 2rem; line-height: 1.12; }
-.folio h1 span, .folio small { color: var(--folio-ink); }
-.folio p { max-width: 55ch; color: var(--text-secondary); }
-.folio small, .folio-stack { font: .8rem/1.6 var(--font-mono); }
-.folio small { text-transform: uppercase; letter-spacing: .09em; }
-.folio a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .22em; }
-.folio .folio-action { justify-content: space-between; gap: 2rem; width: fit-content; padding: .6rem 1rem; background: var(--text-primary); color: var(--bg-base); text-decoration: none; }
-.folio-hero, .folio-intro, .folio > section, .folio-entry, .folio-feature { display: grid; align-content: center; gap: 1rem; }
-.folio-hero { min-height: min(44rem, calc(90svh - 3.5rem)); padding-block: 3.5rem; }
-.folio-hero h1 { margin-bottom: .5rem; }
-.folio-hero p { max-width: 32ch; }
-.folio-hero a { margin-top: 1rem; }
-.folio-intro, .folio > section { padding-block: 3.5rem; }
-.folio > section, .folio-entry { border-top: 1px solid var(--folio-rule); }
-.folio-entry { padding-block: 2rem; }
-.folio-feature { border-left: 2px solid var(--folio-ink); padding: .5rem 0 .5rem 1rem; margin-block: 1rem; }
-.folio-links, .folio-pager { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.folio-pager { flex-wrap: nowrap; gap: .5rem; }
-.folio-pager button { width: 44px; flex-shrink: 0; }
-.folio-pager label { flex: 1; min-width: 0; font: .8rem var(--font-mono); }
-.folio-pager select { width: 100%; min-height: 44px; background: var(--bg-base); color: var(--text-primary); border: 0; font: inherit; }
-.folio-process { padding-left: 2rem; margin: 0; }
-.folio-process li { padding: .6rem; border-bottom: 1px solid var(--folio-rule); }
-.folio-bench { padding: 1rem; background: color-mix(in srgb, var(--bg-base) 65%, transparent); border: 1px solid var(--folio-rule); display: grid; gap: .75rem; }
-.folio-feature:has(.folio-bench) { border: 0; padding-inline: 0; }
-.folio-bench h3 { font-size: 1.65rem; }
-.folio-topology { display: grid; grid-template-columns: 48px 1fr; align-items: start; }
-.folio-topology svg { fill: none; stroke: var(--folio-rule); stroke-width: 1; }
-.folio-topology path[data-active="true"] { stroke: var(--folio-ink); stroke-width: 2.4; }
-.folio-nodes { display: grid; grid-auto-rows: 72px; align-items: center; }
-.folio-nodes button { text-align: left; padding: .25rem .5rem; display: flex; gap: .6rem; align-items: center; line-height: 1.2; }
-.folio-nodes button[aria-pressed="true"] { border: 2px solid var(--folio-ink); font-weight: 600; }
-.folio-nodes button span { font: .8rem var(--font-mono); color: var(--folio-ink); }
-.folio-bench .folio-pager { justify-content: space-between; }
-.folio-bench button:disabled { opacity: .45; }
-.folio-node-detail { border-top: 1px solid var(--folio-rule); padding-top: .75rem; display: grid; gap: .5rem; }
-.folio-node-detail h4 { font-size: 1.1rem; margin: 0; }
-.folio-node-detail li { margin-block: .5rem; }
-.folio-scope { font-size: .9rem; }
-.folio-study .folio-intro h1 { font-size: clamp(3rem, 11vw, 5rem); }
-.folio-study > section { padding-block: 2rem; }
-.folio-study details { border-top: 1px solid var(--folio-rule); }
-.folio-study summary { cursor: pointer; padding-block: .75rem; }
-.folio-study dl { margin: .75rem 0; }
-.folio-study dt { font-weight: 600; }
-.folio-study dd { margin: 0 0 .75rem; }
-.folio-study article h3 { font-size: 1.5rem; margin-bottom: .5rem; }
-.folio-study article p + p { margin-top: .5rem; }
-.folio-neighbors { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--folio-rule); }
-@media (prefers-reduced-motion: no-preference) {
-  .folio-menu[open], .folio-feature { animation: folio-enter 180ms ease-out; }
-  @keyframes folio-enter { from { opacity: .5; transform: translateY(4px); } }
-}
+@import './mobile/case-study.css';
