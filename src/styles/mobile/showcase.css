@@ -1,0 +1,355 @@
+/* ==========================================================================
+   ATELIER MOBILE PROJECT SHOWCASE & VECTOR SCHEMATICS
+   ========================================================================== */
+
+/* Project Accent Palette Resolution */
+[data-project="splitsphere"] { --p-accent: var(--p-accent-dark, #00A896); }
+[data-project="rapaport"] { --p-accent: var(--p-accent-dark, #4EA8DE); }
+[data-project="secretspeak"] { --p-accent: var(--p-accent-dark, #A855F7); }
+[data-project="tabster"] { --p-accent: var(--p-accent-dark, #F4A261); }
+[data-project="pulsesync"] { --p-accent: var(--p-accent-dark, #FF5964); }
+[data-project="enginexus"] { --p-accent: var(--p-accent-dark, #2A9D8F); }
+
+:root[data-theme="light"] [data-project] {
+  --p-accent: var(--p-accent-light, var(--at-accent));
+}
+
+/* Showcase Exhibition Jump Strip */
+.at-showcase-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.at-index-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 48px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+  background: var(--at-surface);
+  color: var(--at-ink-1);
+  text-decoration: none;
+  transition: border-color var(--at-dur-micro) ease, background-color var(--at-dur-micro) ease;
+}
+
+.at-index-pill:hover {
+  border-color: var(--at-accent);
+  background: var(--at-accent-tint);
+}
+
+.at-index-pill-num {
+  font-family: var(--at-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: var(--at-accent);
+}
+
+.at-index-pill-name {
+  font-family: var(--at-font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* Vector Schematic Figure Frame */
+.at-visual-frame {
+  margin: 0;
+  border: 1px solid var(--at-border-strong);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.at-visual-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--at-border);
+  background: var(--at-surface);
+}
+
+.at-visual-fig {
+  font-family: var(--at-font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.1em;
+  color: var(--at-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.at-visual-tag {
+  font-family: var(--at-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--p-accent);
+  flex-shrink: 0;
+}
+
+.at-visual-canvas {
+  padding: 0.65rem;
+}
+
+.at-project-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   PROJECT FEATURE EXHIBITION — VARIED COMPOSITIONS
+   ========================================================================== */
+
+.at-exhibition {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 0.5rem;
+}
+
+.at-feature {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--at-border);
+}
+
+.at-feature-head-bleed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.at-feature-num-giant {
+  font-family: var(--at-font-display);
+  font-size: clamp(3.4rem, 15vw, 4.75rem);
+  font-style: italic;
+  line-height: 0.82;
+  color: var(--p-accent);
+  letter-spacing: -0.04em;
+  opacity: 0.9;
+}
+
+.at-feature-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.at-feature-cat {
+  font-family: var(--at-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+  font-weight: 600;
+}
+
+.at-feature-role {
+  font-family: var(--at-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--at-ink-3);
+}
+
+.atelier-main .at-feature-title {
+  font-family: var(--at-font-display);
+  font-size: clamp(2.15rem, 9.2vw, 3.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--at-ink-1);
+}
+
+/* Variant B: Framed Architectural Plate */
+.at-feature--framed {
+  border-top: 0;
+  padding: var(--at-card-pad);
+  background: var(--at-surface-elevated);
+  border: 1px solid var(--at-border-strong);
+  border-radius: 2px;
+  box-shadow: var(--at-shadow-plate);
+}
+
+/* Variant C: Interactive Token Specimen (SecretSpeak) */
+.at-specimen-toggle {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border: 1px solid var(--at-border);
+  background: var(--at-surface-recessed);
+  border-radius: 2px;
+}
+
+.at-specimen-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--at-ink-2);
+  font-family: var(--at-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.at-specimen-btn[aria-pressed="true"] {
+  background: var(--at-surface);
+  border-color: var(--p-accent);
+  color: var(--p-accent);
+  font-weight: 600;
+}
+
+/* Variant D: Accent Rail Band (Tabster) */
+.at-feature--banded {
+  padding: var(--at-card-pad);
+  background: var(--at-surface-recessed);
+  border: 1px solid var(--at-border);
+  border-left: 3px solid var(--p-accent);
+  border-radius: 2px;
+}
+
+/* Variant E: Hardware Prototype Plate (PulseSync) */
+.at-feature--instrument {
+  padding: var(--at-card-pad);
+  border: 1px solid var(--at-border-strong);
+  border-radius: 2px;
+  background: var(--at-surface);
+}
+
+/* Highlight Callout Strip */
+.at-highlight-strip {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.75rem 0.85rem;
+  border-left: 2px solid var(--p-accent);
+  background: color-mix(in srgb, var(--p-accent) 7%, var(--at-surface));
+}
+
+.at-highlight-label {
+  font-family: var(--at-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+  font-weight: 600;
+}
+
+.at-highlight-copy {
+  font-family: var(--at-font-sans);
+  font-size: 0.885rem;
+  line-height: 1.5;
+  color: var(--at-ink-1);
+}
+
+/* Dual Split Comparison inside Features */
+.at-duplex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.at-duplex-cell {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.7rem;
+  border: 1px solid var(--at-border);
+  background: var(--at-surface);
+  border-radius: 2px;
+}
+
+.at-duplex-cell strong {
+  font-family: var(--at-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+
+.at-duplex-cell span {
+  font-family: var(--at-font-sans);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--at-ink-2);
+}
+
+.at-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.at-feature-actions .at-btn {
+  flex: 1 1 auto;
+}
+
+/* Embedded Workbench Dock in Showcase */
+.at-showcase-workbench-dock {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--at-border-strong);
+}
+
+.at-workbench-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.at-wb-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.12rem;
+  min-height: 46px;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+  background: var(--at-surface);
+  color: var(--at-ink-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--at-dur-micro) ease, background-color var(--at-dur-micro) ease;
+}
+
+.at-wb-pick[aria-pressed="true"] {
+  border-color: var(--at-accent);
+  background: var(--at-accent-tint);
+  color: var(--at-ink-1);
+}
+
+.at-wb-pick-num {
+  font-family: var(--at-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--at-accent);
+}
+
+.at-wb-pick-title {
+  font-family: var(--at-font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}

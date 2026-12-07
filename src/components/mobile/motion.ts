@@ -9,9 +9,9 @@ gsap.registerPlugin(ScrollTrigger);
 export const ATELIER_MOTION = {
   ease: 'power3.out',
   easeSnap: 'expo.out',
-  revealDuration: 0.55,
-  staggerStep: 0.06,
-  distanceY: 14,
+  revealDuration: 0.5,
+  staggerStep: 0.05,
+  distanceY: 12,
 } as const;
 
 export function prefersReducedMotion(): boolean {
@@ -25,11 +25,12 @@ interface RevealOptions {
   duration?: number;
   stagger?: number;
   start?: string;
+  perElement?: boolean;
 }
 
 /**
  * Purposeful GSAP entrance hook for mobile editorial chapters.
- * Content starts readable if reduced motion is enabled or when jumping anchors.
+ * Content remains visible when reduced motion is enabled.
  */
 export function useAtelierReveal(
   containerRef: RefObject<HTMLElement | null>,
@@ -40,7 +41,8 @@ export function useAtelierReveal(
     y = ATELIER_MOTION.distanceY,
     duration = ATELIER_MOTION.revealDuration,
     stagger = ATELIER_MOTION.staggerStep,
-    start = 'top 90%',
+    start = 'top 92%',
+    perElement = false,
   } = options;
 
   useEffect(() => {
@@ -51,9 +53,31 @@ export function useAtelierReveal(
       const targets = gsap.utils.toArray<HTMLElement>(selector, root);
       if (targets.length === 0) return;
 
+      if (perElement) {
+        targets.forEach((target) => {
+          gsap.fromTo(
+            target,
+            { y, opacity: 0.18 },
+            {
+              y: 0,
+              opacity: 1,
+              duration,
+              ease: ATELIER_MOTION.ease,
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: target,
+                start,
+                once: true,
+              },
+            }
+          );
+        });
+        return;
+      }
+
       gsap.fromTo(
         targets,
-        { y, opacity: 0.12 },
+        { y, opacity: 0.18 },
         {
           y: 0,
           opacity: 1,
@@ -71,5 +95,5 @@ export function useAtelierReveal(
     }, root);
 
     return () => ctx.revert();
-  }, [containerRef, selector, y, duration, stagger, start]);
+  }, [containerRef, selector, y, duration, stagger, start, perElement]);
 }

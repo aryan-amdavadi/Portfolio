@@ -9,6 +9,7 @@
 @import './mobile/layout.css';
 @import './mobile/navigation.css';
 @import './mobile/sections.css';
+@import './mobile/showcase.css';
 
 /* Legacy .folio compatibility rules (removed once Phases 2-5 migrate views) */
 .folio, .folio-header { --font-mono: ui-monospace, monospace; --font-sans: system-ui, sans-serif; }
