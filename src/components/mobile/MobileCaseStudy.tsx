@@ -100,10 +100,24 @@ export function MobileCaseStudy({ project }: { project: Project }) {
             </EditorialAction>
           )}
         </div>
+
+        <nav aria-label="Case study chapters" className="at-cs-jump-strip">
+          {[
+            ['#problem', '01 Problem'],
+            ['#architecture', '02 Architecture'],
+            ['#implementation', '03 Modules'],
+            ['#decisions', '04 Decisions'],
+            ['#outcome', '05 Outcome'],
+          ].map(([href, label]) => (
+            <a key={href} href={href} className="at-cs-jump-link">
+              {label}
+            </a>
+          ))}
+        </nav>
       </header>
 
       {/* 01 // THE PROBLEM */}
-      <section className="at-section" data-study-reveal="">
+      <section id="problem" className="at-section" data-study-reveal="">
         <ChapterHeader index="01" label="THE PROBLEM" meta="CONSTRAINTS" />
         <div className="at-stack-lg">
           <h2>Why this problem matters.</h2>
@@ -123,7 +137,7 @@ export function MobileCaseStudy({ project }: { project: Project }) {
       </section>
 
       {/* 03 // WHAT WAS IMPLEMENTED */}
-      <section className="at-section" data-study-reveal="">
+      <section id="implementation" className="at-section" data-study-reveal="">
         <ChapterHeader
           index="03"
           label="IMPLEMENTATION"
@@ -191,7 +205,7 @@ export function MobileCaseStudy({ project }: { project: Project }) {
       </section>
 
       {/* 04 // ENGINEERING CHALLENGE & DECISIONS */}
-      <section className="at-section" data-study-reveal="">
+      <section id="decisions" className="at-section" data-study-reveal="">
         <ChapterHeader
           index="04"
           label="DECISIONS & TRADE-OFFS"
@@ -224,7 +238,7 @@ export function MobileCaseStudy({ project }: { project: Project }) {
       </section>
 
       {/* 05 // OUTCOME & STACK */}
-      <section className="at-section" data-study-reveal="">
+      <section id="outcome" className="at-section" data-study-reveal="">
         <ChapterHeader
           index="05"
           label={project.id === 'pulsesync' ? 'DOCUMENTED RESULT' : 'OUTCOME'}

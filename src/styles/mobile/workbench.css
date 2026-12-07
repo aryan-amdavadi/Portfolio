@@ -425,13 +425,15 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.45rem 0.55rem;
+  padding: 0.48rem 0.55rem;
   border: 1px solid var(--at-border);
   border-radius: 2px;
   background: var(--at-surface-recessed);
   font-family: var(--at-font-mono);
   font-size: 0.65rem;
+  line-height: 1.25;
   color: var(--at-ink-3);
+  min-width: 0;
 }
 
 .at-wb-flow-chip[data-active="true"] {

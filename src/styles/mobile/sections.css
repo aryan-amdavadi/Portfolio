@@ -76,10 +76,10 @@
   color: var(--at-ink-2);
 }
 
-.at-hero-title {
+.atelier-main .at-hero-title {
   margin: 0;
   font-family: var(--at-font-display);
-  font-size: clamp(3.35rem, 15.2vw, 5.15rem);
+  font-size: clamp(3.2rem, min(14.8vw, 10.5svh), 5.15rem);
   font-weight: 400;
   line-height: 0.90;
   letter-spacing: -0.035em;

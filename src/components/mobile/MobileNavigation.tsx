@@ -24,6 +24,7 @@ export function MobileNavigation() {
 function NavigationBar({ path }: { path: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
@@ -65,13 +66,43 @@ function NavigationBar({ path }: { path: string }) {
     setIsClosing(false);
     setIsOpen(true);
     dialogRef.current?.showModal();
+
+    if (
+      bodyRef.current &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      import('gsap').then(({ default: gsap }) => {
+        if (!bodyRef.current || !dialogRef.current?.open) return;
+        const items = bodyRef.current.querySelectorAll(
+          '.atelier-menu-link, .atelier-menu-study-link, .atelier-menu-footer'
+        );
+        gsap.fromTo(
+          items,
+          { y: 10, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.34,
+            stagger: 0.025,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      });
+    }
   }
 
-  function finishClose() {
+  function finishClose(restoreFocus = true) {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
     setIsClosing(false);
     setIsOpen(false);
     dialogRef.current?.close();
-    triggerRef.current?.focus();
+    if (restoreFocus) {
+      triggerRef.current?.focus();
+    }
   }
 
   function closeMenu() {
@@ -80,12 +111,16 @@ function NavigationBar({ path }: { path: string }) {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) {
-      finishClose();
+      finishClose(true);
       return;
     }
 
     setIsClosing(true);
-    closeTimerRef.current = window.setTimeout(finishClose, 185);
+    closeTimerRef.current = window.setTimeout(() => finishClose(true), 185);
+  }
+
+  function handleNavigate() {
+    finishClose(false);
   }
 
   function handleDialogCancel(e: React.SyntheticEvent<HTMLDialogElement>) {
@@ -153,7 +188,7 @@ function NavigationBar({ path }: { path: string }) {
             </button>
           </div>
 
-          <div className="atelier-menu-body">
+          <div className="atelier-menu-body" ref={bodyRef}>
             <nav aria-label="Primary chapters" className="atelier-menu-nav">
               {CHAPTER_LINKS.map((item) => {
                 const isCurrent =
@@ -165,7 +200,7 @@ function NavigationBar({ path }: { path: string }) {
                     href={item.href}
                     className="atelier-menu-link"
                     aria-current={isCurrent ? 'location' : undefined}
-                    onClick={closeMenu}
+                    onClick={handleNavigate}
                   >
                     <span className="atelier-menu-num">{item.num}</span>
                     <span className="atelier-menu-title-group">
@@ -189,7 +224,7 @@ function NavigationBar({ path }: { path: string }) {
                       href={studyHref}
                       className="atelier-menu-study-link"
                       aria-current={path === studyHref ? 'page' : undefined}
-                      onClick={closeMenu}
+                      onClick={handleNavigate}
                     >
                       <span className="atelier-menu-study-id">
                         0{idx + 1} {'//'} {project.category.split(' ')[0]}

@@ -5,6 +5,9 @@
 
 @media (max-width: 768px), (max-width: 960px) and (max-height: 540px) and (pointer: coarse) {
   :root {
+    --at-scroll-progress: 0;
+  }
+  :root {
     /* Document & Dark Theme: Obsidian Graphite */
     --bg-base: #0E1110;
     --bg-surface: #151918;
@@ -92,8 +95,7 @@
     scroll-padding-top: calc(4.75rem + env(safe-area-inset-top));
   }
 
-  html:root:has(.atelier-menu[open]),
-  html:root:has(.folio-menu[open]) {
+  html:root:has(.atelier-menu[open]:not([data-closing="true"])) {
     overflow: hidden;
   }
 }

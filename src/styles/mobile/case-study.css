@@ -47,6 +47,34 @@
   max-width: 48ch;
 }
 
+.at-cs-jump-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.35rem;
+}
+
+.at-cs-jump-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--at-border);
+  border-radius: 2px;
+  background: var(--at-surface);
+  font-family: var(--at-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--at-ink-2);
+  text-decoration: none;
+}
+
+.at-cs-jump-link:hover {
+  border-color: var(--p-accent, var(--at-accent));
+  color: var(--p-accent, var(--at-accent));
+}
+
 /* Pull-Quote Constraint Block */
 .at-cs-pull {
   padding: 0.95rem 1.05rem;
