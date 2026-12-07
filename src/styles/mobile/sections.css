@@ -1,0 +1,349 @@
+/* ==========================================================================
+   ATELIER MOBILE HOMEPAGE — SCULPTURE, HERO & EDITORIAL SECTIONS
+   ========================================================================== */
+
+/* Persistent Scroll-Choreographed Background Sculpture */
+.atelier-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.atelier-scene-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--at-orb-x, 76%) var(--at-orb-y, 28%),
+    color-mix(in srgb, var(--at-accent) 13%, transparent) 0%,
+    transparent 52%
+  );
+}
+
+.atelier-scene svg {
+  position: absolute;
+  left: 76%;
+  top: 29%;
+  width: min(56vw, 17.5rem);
+  height: auto;
+  color: var(--at-accent);
+  opacity: 0.36;
+  transform: translate(-50%, -50%) scale(1.06);
+  will-change: left, top, transform, opacity;
+}
+
+/* ==========================================================================
+   01 // OPENING HERO COMPOSITION
+   ========================================================================== */
+
+.at-hero {
+  min-height: calc(100svh - 3.6rem - var(--at-safe-top));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: clamp(1rem, 3.5svh, 1.75rem);
+  padding-bottom: clamp(1.25rem, 4svh, 2rem);
+}
+
+.at-hero-ledger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--at-border);
+}
+
+.at-hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.at-hero-headline-wrap {
+  display: grid;
+  gap: 1.1rem;
+  margin-block: auto;
+}
+
+.at-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--at-ink-2);
+}
+
+.at-hero-title {
+  margin: 0;
+  font-family: var(--at-font-display);
+  font-size: clamp(3.35rem, 15.2vw, 5.15rem);
+  font-weight: 400;
+  line-height: 0.90;
+  letter-spacing: -0.035em;
+  color: var(--at-ink-1);
+}
+
+.at-hero-line {
+  display: block;
+}
+
+.at-hero-line--indent {
+  padding-left: clamp(1.25rem, 8vw, 3.25rem);
+  font-style: italic;
+  color: var(--at-accent);
+}
+
+.at-hero-dot {
+  color: var(--at-accent);
+}
+
+.at-hero-statement-box {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+  margin-top: 0.25rem;
+}
+
+.at-hero-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.35rem;
+}
+
+.at-hero-rail-cap {
+  width: 6px;
+  height: 6px;
+  background: var(--at-accent);
+  flex-shrink: 0;
+}
+
+.at-hero-rail-line {
+  width: 1px;
+  flex: 1;
+  background: var(--at-border-strong);
+  margin-top: 0.35rem;
+}
+
+.at-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.at-hero-actions .at-btn {
+  flex: 1 1 auto;
+}
+
+.at-hero-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--at-border);
+}
+
+.at-hero-coords {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.at-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--at-ink-2);
+  min-height: 44px;
+  padding-left: 0.5rem;
+}
+
+.at-scroll-stem {
+  position: relative;
+  width: 1px;
+  height: 28px;
+  background: var(--at-border-strong);
+  overflow: hidden;
+}
+
+.at-scroll-stem::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 11px;
+  background: var(--at-accent);
+  animation: atelier-scroll-drop 2.2s var(--at-ease-atelier) infinite;
+}
+
+@keyframes atelier-scroll-drop {
+  0% {
+    transform: translateY(-100%);
+  }
+  55% {
+    transform: translateY(200%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* ==========================================================================
+   02 // BUILDER PROFILE SECTION
+   ========================================================================== */
+
+.atelier-main .at-builder-quote {
+  font-family: var(--at-font-display);
+  font-size: clamp(1.9rem, 7.8vw, 2.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--at-ink-1);
+}
+
+.at-builder-quote em {
+  color: var(--at-accent);
+  font-style: italic;
+}
+
+.at-discipline-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.at-discipline-cell {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--at-border);
+  background: var(--at-surface);
+  border-radius: 2px;
+}
+
+.at-discipline-cell strong {
+  font-family: var(--at-font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--at-ink-1);
+}
+
+.at-discipline-cell span {
+  font-family: var(--at-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--at-ink-3);
+}
+
+/* ==========================================================================
+   03 // SYSTEMS THINKING SECTION & SCHEMATIC MODEL
+   ========================================================================== */
+
+.at-systems-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   04 // METHODOLOGY / PROCESS RAIL
+   ========================================================================== */
+
+.at-process-rail {
+  display: grid;
+  border-top: 1px solid var(--at-border);
+}
+
+.at-process-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.9rem 0.25rem;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--at-border);
+  color: var(--at-ink-1);
+  cursor: pointer;
+  min-height: 48px;
+  transition: background-color var(--at-dur-micro) ease, padding-left var(--at-dur-micro) var(--at-ease-snap);
+}
+
+.at-process-row[aria-expanded="true"] {
+  background: var(--at-accent-tint);
+  border-bottom-color: var(--at-accent);
+  padding-left: 0.5rem;
+}
+
+.at-process-num {
+  font-family: var(--at-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--at-accent);
+  padding-top: 0.2rem;
+}
+
+.at-process-title {
+  font-family: var(--at-font-display);
+  font-size: 1.55rem;
+  line-height: 1.05;
+  color: var(--at-ink-1);
+}
+
+.at-process-detail {
+  margin-top: 0.4rem;
+  font-family: var(--at-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--at-ink-2);
+}
+
+.at-process-state {
+  font-family: var(--at-font-mono);
+  font-size: 0.78rem;
+  color: var(--at-ink-3);
+  padding-top: 0.25rem;
+}
+
+/* ==========================================================================
+   05 // CONNECT CLOSING SPREAD
+   ========================================================================== */
+
+.atelier-main .at-connect-display {
+  font-family: var(--at-font-display);
+  font-size: clamp(2.85rem, 12.5vw, 4.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--at-ink-1);
+}
+
+.at-connect-display em {
+  color: var(--at-accent);
+  font-style: italic;
+}
+
+.at-connect-channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.at-colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--at-border);
+}
